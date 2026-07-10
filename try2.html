@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HomeoConnect Doctors</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+       <style>
+        /*=========================
+      RESET
+=========================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f7f8f5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+   
+}
+
+/*=========================
+      CONTAINER
+=========================*/
+
+.container{
+    width:100%;
+    max-width:480px;
+    background:#fff;
+    border-radius:28px;
+    padding:30px 22px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+/*=========================
+      MENU
+=========================*/
+
+.menu{
+    width:60px;
+    height:60px;
+    background:#14532d;
+    color:#fff;
+    border-radius:14px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    cursor:pointer;
+    box-shadow:0 6px 15px rgba(0,0,0,.18);
+}
+
+/*=========================
+      LOGO
+=========================*/
+
+.logo{
+    display:flex;
+    justify-content:center;
+    margin-top:-40px;
+}
+
+.logo img{
+    width:150px;
+}
+
+/*=========================
+     CALL BUTTON
+=========================*/
+
+.call-btn{
+    width:100%;
+    margin-top:35px;
+    height:72px;
+    border:2px solid #1d6a32;
+    background:#fff;
+    border-radius:18px;
+    color:#14532d;
+    font-size:22px;
+    font-weight:600;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.call-btn:hover{
+    background:#f5faf5;
+}
+
+.call-btn i{
+    font-size:28px;
+}
+
+/*=========================
+      FILTER
+=========================*/
+
+.filter{
+    margin-top:40px;
+}
+
+.filter button{
+    border:1px solid #d8d8d8;
+    background:#fff;
+    height:60px;
+    padding:0 22px;
+    border-radius:14px;
+    color:#14532d;
+    font-size:20px;
+    font-weight:600;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.filter button:hover{
+    background:#f8faf7;
+}
+
+
+/*=========================
+      DOCTOR CARD
+=========================*/
+
+.doctor-card{
+    margin-top:35px;
+    background:#fff;
+    border-radius:22px;
+    padding:25px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+    border:1px solid #ececec;
+}
+
+.doctor-card h2{
+    font-size:32px;
+    font-weight:700;
+    color:#000;
+    margin-bottom:25px;
+}
+
+/*=========================
+      CARD BODY
+=========================*/
+
+.doctor-body{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+/*=========================
+      LEFT SIDE
+=========================*/
+
+.left{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.doctor-image{
+    width:150px;
+    height:150px;
+    border:2px solid #a7c76c;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    font-size:18px;
+    font-weight:700;
+    color:#111;
+    position:relative;
+    background:#fff;
+}
+
+.verify{
+    position:absolute;
+    bottom:5px;
+    right:5px;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#5da116;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+}
+
+.doctor-info{
+    border-left:2px solid #ececec;
+    padding-left:20px;
+}
+
+.doctor-info p{
+    font-size:20px;
+    color:#555;
+    margin-bottom:12px;
+}
+
+.doctor-info strong{
+    color:#333;
+}
+
+.green{
+    color:#1b7a37;
+    font-weight:600;
+}
+
+/*=========================
+      RIGHT SIDE
+=========================*/
+
+.right{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+}
+
+.status{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#ff7a00;
+    font-size:22px;
+    font-weight:600;
+}
+
+.dot{
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    background:#ff7a00;
+}
+
+.call-icon{
+    font-size:50px;
+    color:#777;
+}
+
+.disabled-call{
+    border:2px solid #ff6b6b;
+    background:#fff;
+    color:#e74c3c;
+    border-radius:18px;
+    padding:18px 25px;
+    font-size:20px;
+    font-weight:600;
+    cursor:not-allowed;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-align:center;
+    line-height:1.4;
+}
+
+/*=========================
+      RESPONSIVE
+=========================*/
+
+@media(max-width:480px){
+
+.container{
+    padding:20px;
+}
+
+.logo img{
+    width:130px;
+}
+
+.call-btn{
+    font-size:18px;
+    height:62px;
+}
+
+.filter button{
+    height:52px;
+    font-size:18px;
+}
+
+.doctor-card h2{
+    font-size:26px;
+}
+
+.doctor-body{
+    flex-direction:column;
+    align-items:flex-start;
+}
+
+.left{
+    flex-direction:column;
+    align-items:center;
+    width:100%;
+}
+
+.doctor-info{
+    border-left:none;
+    padding-left:0;
+    text-align:center;
+}
+
+.right{
+    width:100%;
+}
+
+.disabled-call{
+    width:100%;
+    justify-content:center;
+}
+
+.doctor-image{
+    width:130px;
+    height:130px;
+    font-size:16px;
+}
+
+}
+       </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Menu -->
+
+        <div class="menu">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+        <!-- Logo -->
+
+        <div class="logo">
+            <img src="assets/logo.png" alt="Logo">
+        </div>
+
+        <!-- Call Button -->
+
+        <button class="call-btn">
+
+            <i class="fa-solid fa-phone"></i>
+
+            Call a Homeopath Doctor
+
+        </button>
+
+        <!-- Filter -->
+
+        <div class="filter">
+
+            <button>
+
+                <i class="fa-solid fa-sliders"></i>
+
+                Filters
+
+                <i class="fa-solid fa-angle-down"></i>
+
+            </button>
+
+        </div>
+
+        <!-- Doctor Card -->
+
+        <div class="doctor-card">
+
+            <h2>Dr. Manish Verma</h2>
+
+            <div class="doctor-body">
+
+                <!-- Left -->
+
+                <div class="left">
+
+                    <div class="doctor-image">
+
+                        <span>
+                            Dr.<br>
+                            Manish<br>
+                            Verma
+                        </span>
+
+                        <div class="verify">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                        </div>
+
+                    </div>
+
+                    <div class="doctor-info">
+
+                        <p>
+
+                            <strong>Speciality:</strong>
+
+                            <span class="green">
+                                Homeopathy
+                            </span>
+
+                        </p>
+
+                        <p>
+
+                            Exp - 3 years
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Right -->
+
+                <div class="right">
+
+                    <div class="status">
+
+                        <span class="dot"></span>
+
+                        Unavailable
+
+                    </div>
+
+                    <div class="call-icon">
+
+                        <i class="fa-solid fa-phone-slash"></i>
+
+                    </div>
+
+                    <button class="disabled-call">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        Can't dial belongs to you
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+<h1>next</h1>
+<a href="try3.html">click</a>
+    <script src="script.js"></script>
+
+</body>
+<script>
+    // ==============================
+// FILTER BUTTON
+// ==============================
+
+const filterBtn = document.querySelector(".filter button");
+
+filterBtn.addEventListener("click", () => {
+
+    alert("Filter options will open here.");
+
+});
+
+// ==============================
+// CALL BUTTON
+// ==============================
+
+const callBtn = document.querySelector(".call-btn");
+
+callBtn.addEventListener("click", () => {
+
+    alert("Searching for available Homeopath Doctors...");
+
+});
+
+// ==============================
+// DOCTOR STATUS
+// ==============================
+
+// Change this value to true if doctor is available
+let doctorAvailable = false;
+
+const status = document.querySelector(".status");
+const callButton = document.querySelector(".disabled-call");
+
+if (doctorAvailable) {
+
+    status.innerHTML = `
+        <span class="dot" style="background:#28a745"></span>
+        Available
+    `;
+
+    callButton.innerHTML = `
+        <i class="fa-solid fa-phone"></i>
+        Call Now
+    `;
+
+    callButton.style.border = "2px solid #198754";
+    callButton.style.color = "#198754";
+    callButton.style.cursor = "pointer";
+
+} else {
+
+    status.innerHTML = `
+        <span class="dot"></span>
+        Unavailable
+    `;
+
+}
+
+// ==============================
+// CALL BUTTON CLICK
+// ==============================
+
+callButton.addEventListener("click", () => {
+
+    if (doctorAvailable) {
+
+        alert("Calling Doctor...");
+
+    } else {
+
+        alert("Doctor is currently unavailable.");
+
+    }
+
+});
+
+// ==============================
+// MENU BUTTON
+// ==============================
+
+const menu = document.querySelector(".menu");
+
+menu.addEventListener("click", () => {
+
+    alert("Sidebar Menu");
+
+});
+</script>
+</html>

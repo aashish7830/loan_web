@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeeoConnect Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f8f8f5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:430px;
+    background:#fff;
+    border-radius:30px;
+    padding:30px 28px;
+    box-shadow:0 10px 35px rgba(0,0,0,.08);
+}
+
+.logo{
+    display:flex;
+    justify-content:center;
+    margin-bottom:18px;
+}
+
+.logo img{
+    width:130px;
+    height:130px;
+    object-fit:contain;
+}
+
+h1{
+    text-align:center;
+    font-size:48px;
+    color:#0b4d2d;
+    font-weight:700;
+    margin-bottom:5px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#666;
+    font-size:17px;
+    margin-bottom:30px;
+}
+
+.input-box{
+    width:100%;
+    height:72px;
+    border:1px solid #e8e8e8;
+    border-radius:22px;
+    display:flex;
+    align-items:center;
+    padding:0 22px;
+    margin-bottom:18px;
+    transition:.3s;
+    background:#fff;
+}
+
+.input-box:focus-within{
+    border-color:#166534;
+    box-shadow:0 0 0 4px rgba(22,101,52,.08);
+}
+
+.icon{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:#eef4ea;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#1b5e20;
+    font-size:22px;
+    flex-shrink:0;
+}
+
+.input-box input{
+    flex:1;
+    border:none;
+    outline:none;
+    padding-left:18px;
+    font-size:18px;
+    color:#333;
+    background:transparent;
+}
+
+.input-box input::placeholder{
+    color:#888;
+}
+
+.eye{
+    color:#777;
+    font-size:24px;
+    cursor:pointer;
+}
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:15px 0 28px;
+    font-size:15px;
+}
+
+.options a{
+    color:#166534;
+    text-decoration:none;
+    font-weight:500;
+}
+
+.options a:hover{
+    text-decoration:underline;
+}
+
+.remember{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+    color:#555;
+}
+
+.remember input{
+    display:none;
+}
+
+.remember span{
+    width:22px;
+    height:22px;
+    border:2px solid #166534;
+    border-radius:6px;
+    position:relative;
+}
+
+.remember input:checked+span{
+    background:#166534;
+}
+
+.remember input:checked+span::after{
+    content:"✔";
+    position:absolute;
+    left:4px;
+    top:-2px;
+    color:#fff;
+    font-size:15px;
+}
+
+.login-btn{
+    width:100%;
+    height:70px;
+    border:none;
+    border-radius:18px;
+    background:#14532d;
+    color:#fff;
+    font-size:30px;
+    font-weight:600;
+    cursor:pointer;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:18px;
+    transition:.3s;
+}
+
+.login-btn:hover{
+    background:#0f4424;
+    transform:translateY(-2px);
+}
+
+.login-btn i{
+    font-size:28px;
+}
+
+.divider{
+    display:flex;
+    align-items:center;
+    margin:35px 0;
+}
+
+.divider span{
+    flex:1;
+    height:1px;
+    background:#ddd;
+}
+
+.divider p{
+    margin:0 15px;
+    color:#777;
+    font-size:18px;
+}
+
+.signup-btn{
+    width:100%;
+    height:74px;
+    border:2px solid #2b6d39;
+    border-radius:20px;
+    background:#fff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 22px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.signup-btn:hover{
+    background:#f5faf5;
+}
+
+.left{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.left i{
+    font-size:28px;
+    color:#166534;
+}
+
+.left span{
+    font-size:22px;
+    color:#222;
+}
+
+.left strong{
+    color:#166534;
+    font-size:22px;
+}
+
+.signup-btn>i{
+    font-size:28px;
+    color:#166534;
+}
+
+.secure{
+    margin-top:30px;
+    background:#f5f8ef;
+    border-radius:18px;
+    padding:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    color:#4d4d4d;
+    font-size:15px;
+}
+
+.secure i{
+    color:#166534;
+    font-size:22px;
+}
+
+@media(max-width:480px){
+
+.container{
+    padding:22px;
+}
+
+.logo img{
+    width:110px;
+}
+
+h1{
+    font-size:40px;
+}
+
+.subtitle{
+    font-size:15px;
+}
+
+.login-btn{
+    font-size:24px;
+}
+
+.left span,
+.left strong{
+    font-size:18px;
+}
+
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Logo -->
+
+    <div class="logo">
+
+        <!-- Replace with your logo -->
+        <img src="logo.png" alt="logo">
+
+    </div>
+
+    <h1>Welcome!</h1>
+
+    <p class="subtitle">
+        Sign in to continue to HomeeoConnect
+    </p>
+
+
+    <!-- Login Form -->
+
+    <form id="loginForm">
+
+        <!-- Email -->
+
+        <div class="input-box">
+
+            <div class="icon">
+
+                <i class="fa-regular fa-envelope"></i>
+
+            </div>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Email"
+                required>
+
+        </div>
+
+
+        <!-- Password -->
+
+        <div class="input-box">
+
+            <div class="icon">
+
+                <i class="fa-solid fa-lock"></i>
+
+            </div>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Password"
+                required>
+
+            <i
+            class="fa-regular fa-eye eye"
+            id="togglePassword"></i>
+
+        </div>
+
+
+        <!-- Remember -->
+
+        <div class="options">
+
+            <label class="remember">
+
+                <input type="checkbox">
+
+                <span></span>
+
+                Remember me
+
+            </label>
+
+            <a href="#">Forgot your password?</a>
+
+        </div>
+
+
+        <!-- Login Button -->
+
+        <button class="login-btn">
+
+            Log in
+
+            <i class="fa-solid fa-arrow-right-long"></i>
+
+        </button>
+
+    </form>
+
+
+    <!-- Divider -->
+
+    <div class="divider">
+
+        <span></span>
+
+        <p>or</p>
+
+        <span></span>
+
+    </div>
+
+
+    <!-- Signup -->
+
+    <button class="signup-btn">
+
+        <div class="left">
+
+            <i class="fa-solid fa-user-plus"></i>
+
+            <span>New User?</span>
+
+            <strong>SIGN UP</strong>
+
+        </div>
+
+        <i class="fa-solid fa-arrow-right-long"></i>
+
+    </button>
+
+
+    <!-- Footer -->
+
+    <div class="secure">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+        <span>Your data is safe and secure with us</span>
+
+    </div>
+
+</div>
+
+
+ 
+<!-- <h1>next</h1>
+<a href="try2.html">click</a> -->
+<script src="script.js"></script>
+<script>
+    // Password Show / Hide
+
+const password = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
+
+togglePassword.addEventListener("click", () => {
+
+    if (password.type === "password") {
+        password.type = "text";
+        togglePassword.classList.remove("fa-eye");
+        togglePassword.classList.add("fa-eye-slash");
+    } else {
+        password.type = "password";
+        togglePassword.classList.remove("fa-eye-slash");
+        togglePassword.classList.add("fa-eye");
+    }
+
+});
+
+
+// Login Form Validation
+
+const form = document.getElementById("loginForm");
+
+form.addEventListener("submit", function (e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const pass = password.value.trim();
+
+    if (email === "" || pass === "") {
+
+        alert("Please fill all fields.");
+        return;
+
+    }
+
+    const emailPattern =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+
+        alert("Please enter a valid email.");
+        return;
+
+    }
+
+    if (pass.length < 6) {
+
+        alert("Password should be at least 6 characters.");
+        return;
+
+    }
+
+    const btn = document.querySelector(".login-btn");
+
+    btn.innerHTML =
+        `<i class="fa-solid fa-spinner fa-spin"></i> Logging in...`;
+
+    btn.disabled = true;
+
+    setTimeout(() => {
+
+        btn.innerHTML =
+            `Log in <i class="fa-solid fa-arrow-right-long"></i>`;
+
+        btn.disabled = false;
+
+        alert("Login Successful!");
+
+        form.reset();
+
+        password.type = "password";
+        togglePassword.classList.remove("fa-eye-slash");
+        togglePassword.classList.add("fa-eye");
+
+    }, 1800);
+
+});
+</script>
+</body>
+</html>

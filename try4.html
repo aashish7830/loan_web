@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Information</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ==========================
+   GOOGLE FONT
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f5ef;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+/* ==========================
+      MAIN CONTAINER
+========================== */
+
+.container{
+
+    width:100%;
+    max-width:480px;
+    background:#fff;
+    border-radius:28px;
+    padding:30px 24px;
+    box-shadow:0 12px 35px rgba(0,0,0,.08);
+    position:relative;
+
+}
+
+/* ==========================
+      MENU
+========================== */
+
+.menu-btn{
+
+    width:58px;
+    height:58px;
+    background:#0f4d27;
+    border-radius:14px;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    cursor:pointer;
+    box-shadow:0 8px 18px rgba(0,0,0,.15);
+
+}
+
+/* ==========================
+      LOGO
+========================== */
+
+.logo{
+
+    display:flex;
+    justify-content:center;
+    margin-top:-48px;
+
+}
+
+.logo img{
+
+    width:130px;
+    height:130px;
+    object-fit:contain;
+
+}
+
+/* ==========================
+      TITLE
+========================== */
+
+h1{
+
+    text-align:center;
+    color:#0d4b2d;
+    font-size:42px;
+    font-weight:700;
+    margin-top:8px;
+
+}
+
+.subtitle{
+
+    text-align:center;
+    color:#777;
+    font-size:18px;
+    margin-top:6px;
+
+}
+
+.line{
+
+    width:90px;
+    height:5px;
+    background:#3fa44c;
+    border-radius:50px;
+    margin:20px auto 35px;
+
+}
+
+/* ==========================
+      UPLOAD
+========================== */
+
+.upload-section h2{
+
+    text-align:center;
+    color:#114f2c;
+    font-size:34px;
+    margin-bottom:20px;
+
+}
+
+.image-upload{
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+}
+
+.circle{
+
+    width:170px;
+    height:170px;
+    border:3px dashed #c8c8c8;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+
+}
+
+.circle img{
+
+    width:85px;
+    opacity:.5;
+
+}
+
+.plus{
+
+    position:absolute;
+    right:18px;
+    bottom:18px;
+    width:42px;
+    height:42px;
+    background:#1d6a32;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+    font-size:18px;
+
+}
+
+input[type=file]{
+
+    display:none;
+
+}
+
+.file-wrapper{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    margin-top:25px;
+    flex-wrap:wrap;
+}
+
+.file-btn{
+    padding:12px 24px;
+    border:1px solid #dcdcdc;
+    border-radius:10px;
+    background:#fff;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:500;
+    color:#333;
+}
+
+#fileName{
+    font-size:16px;
+    color:#555;
+}
+.file-btn i{
+
+    margin-right:10px;
+
+}
+
+.image-upload p{
+
+    margin-top:10px;
+    color:#777;
+    font-size:15px;
+
+}
+
+
+/*=========================
+        FORM
+=========================*/
+
+.field{
+    display:flex;
+    align-items:flex-start;
+    gap:18px;
+    margin-top:30px;
+}
+
+.icon-box{
+    width:72px;
+    height:72px;
+    min-width:72px;
+    background:#f3f7ee;
+    border-radius:16px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#17612d;
+    font-size:28px;
+    box-shadow:0 4px 12px rgba(0,0,0,.05);
+}
+
+.input-area{
+    flex:1;
+}
+
+.input-area label{
+    display:block;
+    font-size:18px;
+    font-weight:600;
+    color:#144b2d;
+    margin-bottom:10px;
+}
+
+.input-area input{
+    width:100%;
+    height:64px;
+    border:1px solid #dedede;
+    border-radius:16px;
+    padding:0 22px;
+    font-size:20px;
+    color:#222;
+    outline:none;
+    transition:.3s;
+    background:#fff;
+}
+
+.input-area input::placeholder{
+    color:#444;
+}
+
+.input-area input:focus{
+    border-color:#1d6a32;
+    box-shadow:0 0 0 4px rgba(29,106,50,.12);
+}
+
+/*=========================
+        SAVE BUTTON
+=========================*/
+
+.save-btn{
+    width:100%;
+    height:68px;
+    margin-top:40px;
+    border:none;
+    border-radius:16px;
+    background:#0f4d27;
+    color:#fff;
+    font-size:30px;
+    font-weight:600;
+    cursor:pointer;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:16px;
+
+    transition:.3s;
+}
+
+.save-btn:hover{
+    background:#0b3f20;
+    transform:translateY(-2px);
+}
+
+.save-btn:active{
+    transform:scale(.98);
+}
+
+.save-btn i{
+    font-size:32px;
+}
+
+/*=========================
+      RESPONSIVE
+=========================*/
+
+@media(max-width:500px){
+
+.container{
+    padding:22px;
+    border-radius:22px;
+}
+
+.logo{
+    margin-top:-35px;
+}
+
+.logo img{
+    width:110px;
+    height:110px;
+}
+
+.menu-btn{
+    width:52px;
+    height:52px;
+    font-size:24px;
+}
+
+h1{
+    font-size:34px;
+}
+
+.subtitle{
+    font-size:16px;
+}
+
+.upload-section h2{
+    font-size:28px;
+}
+
+.circle{
+    width:150px;
+    height:150px;
+}
+
+.field{
+    gap:12px;
+}
+
+.icon-box{
+    width:60px;
+    height:60px;
+    min-width:60px;
+    font-size:24px;
+}
+
+.input-area label{
+    font-size:16px;
+}
+
+.input-area input{
+    height:56px;
+    font-size:18px;
+}
+
+.save-btn{
+    height:60px;
+    font-size:24px;
+}
+
+.save-btn i{
+    font-size:26px;
+}
+
+.file-btn{
+    width:100%;
+    text-align:center;
+}
+
+#fileName{
+    margin-top:10px;
+    text-align:center;
+}
+
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Menu -->
+    <div class="menu-btn">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+
+    <!-- Logo -->
+    <div class="logo">
+        <img src="logo.png" alt="logo">
+    </div>
+
+    <h1>Profile Information</h1>
+
+    <p class="subtitle">Please provide your details</p>
+
+    <div class="line"></div>
+
+    <!-- Upload -->
+    <div class="upload-section">
+
+        <h2>Master Image</h2>
+
+        <div class="image-upload">
+
+            <div class="circle">
+
+                <img id="preview"
+                src="https://cdn-icons-png.flaticon.com/512/1829/1829586.png"
+                alt="preview">
+
+                <div class="plus">
+                    <i class="fa-solid fa-plus"></i>
+                </div>
+
+            </div>
+
+            <input type="file"
+            id="fileInput"
+            accept="image/*">
+
+         <div class="file-wrapper">
+
+    <label for="fileInput" class="file-btn">
+        <i class="fa-solid fa-upload"></i>
+        Choose File
+    </label>
+
+    <span id="fileName">No file chosen</span>
+
+</div>
+
+            <p>JPG, PNG or GIF (Max. 2MB)</p>
+
+        </div>
+
+    </div>
+
+    <!-- Full Name -->
+
+    <div class="field">
+
+        <div class="icon-box">
+            <i class="fa-solid fa-user"></i>
+        </div>
+
+        <div class="input-area">
+            <label>Full Name</label>
+            <input
+            type="text"
+            placeholder="Manish Verma">
+        </div>
+
+    </div>
+
+    <!-- Mobile -->
+
+    <div class="field">
+
+        <div class="icon-box">
+            <i class="fa-solid fa-phone"></i>
+        </div>
+
+        <div class="input-area">
+            <label>Mobile</label>
+            <input
+            type="text"
+            placeholder="9210003135">
+        </div>
+
+    </div>
+
+    <!-- Email -->
+
+    <div class="field">
+
+        <div class="icon-box">
+            <i class="fa-solid fa-envelope"></i>
+        </div>
+
+        <div class="input-area">
+            <label>Email</label>
+            <input
+            type="email"
+            placeholder="example@gmail.com">
+        </div>
+
+    </div>
+
+    <!-- Registration -->
+
+    <div class="field">
+
+        <div class="icon-box">
+            <i class="fa-solid fa-id-card"></i>
+        </div>
+
+        <div class="input-area">
+            <label>Registration Number</label>
+            <input
+            type="text"
+            placeholder="2342342423">
+        </div>
+
+    </div>
+
+    <!-- Save Button -->
+
+    <button class="save-btn">
+
+        <i class="fa-regular fa-circle-check"></i>
+
+        Save
+
+    </button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+<script>
+    // ============================
+// IMAGE UPLOAD PREVIEW
+// ============================
+
+const fileInput = document.getElementById("fileInput");
+const preview = document.getElementById("preview");
+const fileName = document.getElementById("fileName");
+
+fileInput.addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    // Max 2MB
+    if (file.size > 2 * 1024 * 1024) {
+        alert("Maximum image size is 2MB");
+        this.value = "";
+        return;
+    }
+
+    // Allowed Types
+    const allowed = [
+        "image/jpeg",
+        "image/jpg",
+        "image/png",
+        "image/gif"
+    ];
+
+    if (!allowed.includes(file.type)) {
+        alert("Only JPG, PNG & GIF are allowed.");
+        this.value = "";
+        return;
+    }
+
+    fileName.textContent = file.name;
+
+    const reader = new FileReader();
+
+    reader.onload = function (e) {
+
+        preview.src = e.target.result;
+        preview.style.width = "100%";
+        preview.style.height = "100%";
+        preview.style.objectFit = "cover";
+        preview.style.opacity = "1";
+
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+
+// ============================
+// SAVE BUTTON
+// ============================
+
+const saveBtn = document.querySelector(".save-btn");
+
+saveBtn.addEventListener("click", function () {
+
+    const inputs = document.querySelectorAll("input[type=text],input[type=email]");
+
+    let valid = true;
+
+    inputs.forEach(input => {
+
+        if (input.value.trim() === "") {
+
+            input.style.border = "2px solid red";
+            valid = false;
+
+        } else {
+
+            input.style.border = "1px solid #ddd";
+
+        }
+
+    });
+
+    if (!valid) {
+
+        alert("Please fill all fields.");
+        return;
+
+    }
+
+    saveBtn.disabled = true;
+
+    saveBtn.innerHTML = `
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        Saving...
+    `;
+
+    setTimeout(() => {
+
+        saveBtn.innerHTML = `
+            <i class="fa-regular fa-circle-check"></i>
+            Saved Successfully
+        `;
+
+        saveBtn.style.background = "#1b7a37";
+
+    }, 2000);
+
+});
+</script>
+</html>

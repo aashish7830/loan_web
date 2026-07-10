@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Fintech Header</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome Icons for modern look -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Glassmorphism Effect for Professional Premium Look */
+        .premium-blur {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <!-- START: PREMIUM FINTECH HEADER -->
+    <header class="sticky top-0 z-50 premium-blur border-b border-slate-200/80 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- 1. Logo Section -->
+                <div class="flex items-center gap-3 cursor-pointer group">
+                    <div class="w-10 h-10 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center text-white font-black text-xl shadow-md shadow-blue-500/20 transform group-hover:scale-105 transition duration-300">
+                        F
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 to-indigo-950 bg-clip-text text-transparent">
+                        FintechPro
+                    </span>
+                </div>
+
+                <!-- 2. Desktop Navigation Links (Hidden on Mobile) -->
+                <nav class="hidden lg:flex items-center gap-8 font-semibold text-slate-600 text-sm">
+                    <a href="#home" class="hover:text-blue-600 transition-colors duration-200 py-2">Home</a>
+                    
+                    <!-- Products Dropdown -->
+                    <div class="relative group">
+                        <button class="hover:text-blue-600 transition-colors duration-200 flex items-center gap-1 py-2 cursor-pointer focus:outline-none">
+                            Products <i class="fas fa-chevron-down text-[10px] group-hover:rotate-180 transition-transform duration-300"></i>
+                        </button>
+                        <!-- Dropdown Menu -->
+                        <div class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-100 p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform scale-95 group-hover:scale-100">
+                            <a href="#personal-loan" class="flex items-center gap-3 p-3 hover:bg-slate-50 rounded-xl text-slate-700 transition">
+                                <i class="fas fa-user-tie text-blue-500 w-4"></i> Personal Loan
+                            </a>
+                            <a href="#business-loan" class="flex items-center gap-3 p-3 hover:bg-slate-50 rounded-xl text-slate-700 transition">
+                                <i class="fas fa-chart-line text-indigo-500 w-4"></i> Business Loan
+                            </a>
+                            <a href="#home-loan" class="flex items-center gap-3 p-3 hover:bg-slate-50 rounded-xl text-slate-700 transition">
+                                <i class="fas fa-home text-emerald-500 w-4"></i> Home Loan
+                            </a>
+                            <a href="#credit-card" class="flex items-center gap-3 p-3 hover:bg-slate-50 rounded-xl text-slate-700 transition">
+                                <i class="fas fa-credit-card text-rose-500 w-4"></i> Credit Card
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="#banks" class="hover:text-blue-600 transition-colors duration-200 py-2">Banks</a>
+                    <a href="#become-partner" class="hover:text-blue-600 transition-colors duration-200 py-2 text-indigo-600 font-bold flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 bg-indigo-600 rounded-full animate-pulse"></span> Become Partner
+                    </a>
+                    <a href="#about" class="hover:text-blue-600 transition-colors duration-200 py-2">About</a>
+                    <a href="#blogs" class="hover:text-blue-600 transition-colors duration-200 py-2">Blogs</a>
+                    <a href="#contact" class="hover:text-blue-600 transition-colors duration-200 py-2">Contact</a>
+                </nav>
+
+                <!-- 3. Right Action Buttons (Desktop) -->
+                <div class="hidden lg:flex items-center gap-4">
+                    <a href="#login" class="text-slate-700 hover:text-blue-600 font-bold text-sm px-4 py-2 transition duration-200">
+                        <i class="fas fa-sign-in-alt mr-1.5"></i> Login
+                    </a>
+                    <button onclick="alert('Universal Application Form Opened!')" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm px-5 py-2.5 rounded-xl transition duration-300 shadow-md shadow-blue-500/15 tracking-wide hover:shadow-lg hover:shadow-blue-500/20 active:scale-95 cursor-pointer">
+                        Apply Now
+                    </button>
+                </div>
+
+                <!-- 4. Mobile Menu Button (Hamburger) -->
+                <div class="flex items-center lg:hidden">
+                    <button id="mobileMenuBtn" class="text-slate-700 hover:text-blue-600 text-xl focus:outline-none p-2 rounded-lg hover:bg-slate-100 transition cursor-pointer">
+                        <i class="fas fa-bars" id="menuIcon"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 5. Mobile Dynamic Sidebar/Dropdown Menu Layer -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white/95 backdrop-blur-md absolute top-full left-0 w-full shadow-xl transition-all duration-300">
+            <div class="px-4 pt-4 pb-6 space-y-3 font-semibold text-slate-700 text-base">
+                <a href="#home" class="block p-2.5 hover:bg-slate-50 rounded-xl transition">Home</a>
+                
+                <!-- Mobile Products Expandable -->
+                <div class="space-y-1">
+                    <button onclick="toggleMobileDropdown()" class="w-full flex items-center justify-between p-2.5 hover:bg-slate-50 rounded-xl transition text-left cursor-pointer">
+                        <span>Products</span> <i class="fas fa-chevron-down text-xs transition-transform" id="mobileChevron"></i>
+                    </button>
+                    <div id="mobileProductsMenu" class="hidden pl-6 pr-2 py-1 space-y-2 bg-slate-50/50 rounded-xl">
+                        <a href="#personal-loan" class="block p-2 text-sm text-slate-600 hover:text-blue-600">Personal Loan</a>
+                        <a href="#business-loan" class="block p-2 text-sm text-slate-600 hover:text-blue-600">Business Loan</a>
+                        <a href="#home-loan" class="block p-2 text-sm text-slate-600 hover:text-blue-600">Home Loan</a>
+                        <a href="#credit-card" class="block p-2 text-sm text-slate-600 hover:text-blue-600">Credit Card</a>
+                    </div>
+                </div>
+
+                <a href="#banks" class="block p-2.5 hover:bg-slate-50 rounded-xl transition">Banks</a>
+                <a href="#become-partner" class="block p-2.5 hover:bg-slate-50 rounded-xl transition text-indigo-600 font-bold">Become Partner</a>
+                <a href="#about" class="block p-2.5 hover:bg-slate-50 rounded-xl transition">About</a>
+                <a href="#blogs" class="block p-2.5 hover:bg-slate-50 rounded-xl transition">Blogs</a>
+                <a href="#contact" class="block p-2.5 hover:bg-slate-50 rounded-xl transition">Contact</a>
+                
+                <div class="border-t border-slate-100 pt-3 flex flex-col gap-3">
+                    <a href="#login" class="text-center p-2.5 border border-slate-200 rounded-xl font-bold text-sm text-slate-700 hover:bg-slate-50 transition">
+                        <i class="fas fa-sign-in-alt mr-1.5"></i> Login
+                    </a>
+                    <button onclick="alert('Universal Application Form Opened!')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-center py-3 rounded-xl transition shadow-md cursor-pointer">
+                        Apply Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- END: PREMIUM FINTECH HEADER -->
+
+    <!-- Interactive Java Script For Responsive Menu -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+
+        // Toggle Main Mobile Navigation Panel
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-times');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Toggle Products Submenu on Mobile View Screen
+        function toggleMobileDropdown() {
+            const subMenu = document.getElementById('mobileProductsMenu');
+            const chevron = document.getElementById('mobileChevron');
+            const isHidden = subMenu.classList.contains('hidden');
+            
+            if (isHidden) {
+                subMenu.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+            } else {
+                subMenu.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+        }
+    </script>
+</body>
+</html>

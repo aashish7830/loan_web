@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Doctor Profile</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+<style>
+    /* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f6f2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+    width:100%;
+    max-width:480px;
+    background:#fff;
+    border-radius:28px;
+    padding:28px 24px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+/* =========================
+   MENU
+========================= */
+
+.menu{
+    width:58px;
+    height:58px;
+    background:#0d4b2d;
+    color:#fff;
+    border-radius:14px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    cursor:pointer;
+    box-shadow:0 8px 15px rgba(0,0,0,.18);
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo{
+    display:flex;
+    justify-content:center;
+    margin-top:-40px;
+    margin-bottom:20px;
+}
+
+.logo img{
+    width:140px;
+}
+
+/* =========================
+   FORM GROUP
+========================= */
+
+.group{
+    margin-bottom:28px;
+}
+
+.group label{
+    display:block;
+    font-size:17px;
+    font-weight:600;
+    color:#143f28;
+    margin-bottom:10px;
+}
+
+/* =========================
+   INPUT BOX
+========================= */
+
+.input-box{
+    display:flex;
+    align-items:center;
+    border:1px solid #ddd;
+    border-radius:14px;
+    overflow:hidden;
+    background:#fff;
+    transition:.3s;
+}
+
+.input-box:focus-within{
+    border-color:#1c6b38;
+    box-shadow:0 0 0 3px rgba(28,107,56,.15);
+}
+
+.icon{
+    width:72px;
+    height:64px;
+    background:#f3f5ec;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#1c6b38;
+    font-size:24px;
+    border-right:1px solid #e7e7e7;
+}
+
+.input-box input{
+    flex:1;
+    border:none;
+    outline:none;
+    height:64px;
+    padding:0 20px;
+    font-size:20px;
+    color:#222;
+    background:#fff;
+}
+
+.input-box input::placeholder{
+    color:#777;
+}
+
+/* ==========================
+   GENDER BUTTONS
+========================== */
+
+.gender{
+    display:flex;
+    border:1px solid #ddd;
+    border-radius:14px;
+    overflow:hidden;
+}
+
+.gender button{
+    flex:1;
+    height:72px;
+    border:none;
+    background:#fff;
+    font-size:20px;
+    font-weight:500;
+    cursor:pointer;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    transition:.3s;
+    color:#666;
+}
+
+.gender button i{
+    font-size:22px;
+}
+
+.gender button.active{
+    background:#f2f7ec;
+    color:#166534;
+    font-weight:600;
+}
+
+.gender button:hover{
+    background:#f7faf5;
+}
+
+/* ==========================
+   SAVE BUTTON
+========================== */
+
+.save{
+    width:100%;
+    height:72px;
+    border:none;
+    border-radius:40px;
+    background:#14532d;
+    color:#fff;
+    font-size:30px;
+    font-weight:600;
+    cursor:pointer;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+
+    transition:.3s;
+    margin-top:20px;
+}
+
+.save:hover{
+    background:#0f4424;
+    transform:translateY(-2px);
+}
+
+.save:active{
+    transform:scale(.98);
+}
+
+.save i{
+    font-size:28px;
+}
+
+/* ==========================
+   DATE INPUT
+========================== */
+
+input[type="date"]{
+    cursor:pointer;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:480px){
+
+.container{
+    padding:20px;
+}
+
+.menu{
+    width:52px;
+    height:52px;
+    font-size:24px;
+}
+
+.logo{
+    margin-top:-30px;
+}
+
+.logo img{
+    width:120px;
+}
+
+.icon{
+    width:60px;
+    height:58px;
+    font-size:20px;
+}
+
+.input-box input{
+    height:58px;
+    font-size:18px;
+}
+
+.group label{
+    font-size:16px;
+}
+
+.gender button{
+    height:60px;
+    font-size:18px;
+}
+
+.save{
+    height:62px;
+    font-size:24px;
+}
+
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<!-- Menu -->
+
+<div class="menu">
+<i class="fa-solid fa-bars"></i>
+</div>
+
+<!-- Logo -->
+
+<div class="logo">
+<img src="logo.png" alt="">
+</div>
+<br>
+<!-- Name -->
+
+<div class="group">
+
+<label>Name</label>
+
+<div class="input-box">
+
+<div class="icon">
+<i class="fa-regular fa-user"></i>
+</div>
+
+<input type="text"
+placeholder="Manish Verma">
+
+</div>
+
+</div>
+
+<!-- Gender -->
+
+<div class="group">
+
+<label>Gender</label>
+
+<div class="gender">
+
+<button class="active">
+
+<i class="fa-regular fa-user"></i>
+
+Male
+
+</button>
+
+<button>
+
+<i class="fa-regular fa-user"></i>
+
+Female
+
+</button>
+
+</div>
+
+</div>
+
+<!-- DOB -->
+
+<div class="group">
+
+<label>Date of Birth</label>
+
+<div class="input-box">
+
+<div class="icon">
+<i class="fa-regular fa-calendar"></i>
+</div>
+
+<input type="date">
+
+</div>
+
+</div>
+
+<!-- Mobile -->
+
+<div class="group">
+
+<label>Mobile</label>
+
+<div class="input-box">
+
+<div class="icon">
+<i class="fa-solid fa-phone"></i>
+</div>
+
+<input type="text"
+placeholder="9210003135">
+
+</div>
+
+</div>
+
+<!-- Qualification -->
+
+<div class="group">
+
+<label>Qualification</label>
+
+<div class="input-box">
+
+<div class="icon">
+<i class="fa-solid fa-graduation-cap"></i>
+</div>
+
+<input
+type="text"
+placeholder="Highest Qualification...">
+
+</div>
+
+</div>
+
+<!-- Registration Proof -->
+
+<div class="group">
+
+<label>Registration Proof</label>
+
+<div class="input-box">
+
+<div class="icon">
+<i class="fa-regular fa-id-card"></i>
+</div>
+
+<input
+type="date">
+
+</div>
+
+</div>
+
+<!-- Registration -->
+
+<div class="group">
+
+<label>Registration Number</label>
+
+<div class="input-box">
+
+<div class="icon">
+<i class="fa-solid fa-hashtag"></i>
+</div>
+
+<input
+type="text"
+placeholder="Registration Number">
+
+</div>
+
+</div>
+
+<!-- Experience -->
+
+<div class="group">
+
+<label>Experience</label>
+
+<div class="input-box">
+
+<div class="icon">
+<i class="fa-solid fa-briefcase"></i>
+</div>
+
+<input
+type="text"
+placeholder="Years of experience...">
+
+</div>
+
+</div>
+
+<button class="save">
+
+<i class="fa-regular fa-floppy-disk"></i>
+
+Save
+
+</button>
+
+</div>
+<!-- <h1>next</h1>
+<a href="try4.html">click</a> -->
+<script src="script.js"></script>
+
+<script>
+    // =========================
+// GENDER TOGGLE
+// =========================
+
+const genderButtons = document.querySelectorAll(".gender button");
+
+genderButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+
+        genderButtons.forEach((btn) => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+    });
+});
+
+// =========================
+// SAVE BUTTON
+// =========================
+
+const saveBtn = document.querySelector(".save");
+
+saveBtn.addEventListener("click", function (e) {
+
+    e.preventDefault();
+
+    const inputs = document.querySelectorAll("input");
+
+    let valid = true;
+
+    inputs.forEach((input) => {
+
+        if (input.value.trim() === "") {
+
+            input.style.border = "2px solid red";
+            valid = false;
+
+        } else {
+
+            input.style.border = "none";
+
+        }
+
+    });
+
+    if (!valid) {
+
+        alert("Please fill all the fields.");
+        return;
+
+    }
+
+    saveBtn.disabled = true;
+
+    saveBtn.innerHTML = `
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        Saving...
+    `;
+
+    setTimeout(() => {
+
+        saveBtn.innerHTML = `
+            <i class="fa-regular fa-circle-check"></i>
+            Saved Successfully
+        `;
+
+        saveBtn.style.background = "#198754";
+
+    }, 2000);
+
+});
+
+// =========================
+// MOBILE NUMBER VALIDATION
+// =========================
+
+const mobileInput = document.querySelector(
+'input[placeholder="9210003135"]'
+);
+
+mobileInput.addEventListener("input", function () {
+
+    this.value = this.value.replace(/\D/g, "");
+
+    if (this.value.length > 10) {
+
+        this.value = this.value.slice(0,10);
+
+    }
+
+});
+
+// =========================
+// EXPERIENCE ONLY NUMBER
+// =========================
+
+const experience = document.querySelector(
+'input[placeholder="Years of experience..."]'
+);
+
+experience.addEventListener("input",function(){
+
+this.value=this.value.replace(/\D/g,"");
+
+});
+
+// =========================
+// NAME VALIDATION
+// =========================
+
+const nameInput=document.querySelector(
+'input[placeholder="Manish Verma"]'
+);
+
+nameInput.addEventListener("input",function(){
+
+this.value=this.value.replace(/[^a-zA-Z\s]/g,"");
+
+});
+</script>
+</body>
+</html>

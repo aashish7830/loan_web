@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fintech Multi-Role CRM & Marketplace</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for Dashboards -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .dark-glass {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-blue-500 selection:text-white">
+
+    <!-- Floating Quick Actions -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+        <a href="https://wa.me/#" target="_blank" class="w-14 h-14 bg-emerald-500 text-white rounded-full flex items-center justify-center text-2xl shadow-xl hover:scale-110 transition-all duration-300 group relative">
+            <i class="fab fa-whatsapp"></i>
+            <span class="absolute right-16 bg-slate-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 whitespace-nowrap transition-opacity">WhatsApp Chat</span>
+        </a>
+        <a href="tel:#" class="w-14 h-14 bg-blue-600 text-white rounded-full flex items-center justify-center text-xl shadow-xl hover:scale-110 transition-all duration-300 group relative">
+            <i class="fas fa-phone-alt"></i>
+            <span class="absolute right-16 bg-slate-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 whitespace-nowrap transition-opacity">Click To Call</span>
+        </a>
+    </div>
+
+    <!-- Top Premium Navigation Bar -->
+    <nav class="sticky top-0 z-40 glass border-b border-slate-200/80 px-6 py-4 flex items-center justify-between dynamic-nav">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('home')">
+            <div class="w-10 h-10 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center text-white font-black text-xl shadow-md shadow-blue-500/20">F</div>
+            <span class="text-xl font-bold tracking-tight bg-gradient-to-r from-slate-900 to-indigo-950 bg-clip-text text-transparent">FintechPro</span>
+        </div>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden lg:flex items-center gap-8 font-medium text-slate-600 text-sm">
+            <a href="#" onclick="switchView('home')" class="hover:text-blue-600 transition">Home</a>
+            <div class="relative group">
+                <button class="hover:text-blue-600 transition flex items-center gap-1 cursor-pointer">Financial Products <i class="fas fa-chevron-down text-[10px]"></i></button>
+                <div class="absolute top-full left-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-slate-100 p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                    <p class="text-xs font-semibold text-slate-400 px-3 py-1 uppercase tracking-wider">Active Products</p>
+                    <a href="#" class="flex items-center gap-2 p-2 hover:bg-slate-50 rounded-lg text-slate-700">Personal Loan</a>
+                    <a href="#" class="flex items-center gap-2 p-2 hover:bg-slate-50 rounded-lg text-slate-700">Business Loan</a>
+                    <a href="#" class="flex items-center gap-2 p-2 hover:bg-slate-50 rounded-lg text-slate-700">Home Loan</a>
+                    <a href="#" class="flex items-center gap-2 p-2 hover:bg-slate-50 rounded-lg text-slate-700">Credit Card</a>
+                    <div class="border-t border-slate-100 my-1"></div>
+                    <p class="text-xs font-semibold text-slate-400 px-3 py-1 uppercase tracking-wider">Future Ready</p>
+                    <a href="#" class="flex items-center gap-2 p-2 text-slate-400 cursor-not-allowed">Car Loan <span class="text-[9px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded ml-auto">Soon</span></a>
+                    <a href="#" class="flex items-center gap-2 p-2 text-slate-400 cursor-not-allowed">Mutual Funds <span class="text-[9px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded ml-auto">Soon</span></a>
+                </div>
+            </div>
+            <a href="#" onclick="openModal('callbackModal')" class="hover:text-blue-600 transition">Instant Callback</a>
+        </div>
+
+        <!-- Role Selector Menus -->
+        <div class="flex items-center gap-3">
+            <select id="roleSelector" onchange="handleRoleSwitch(this.value)" class="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer shadow-sm">
+                <option value="home">🌐 Website View</option>
+                <option value="customer">👤 Customer Portal</option>
+                <option value="dsa">🤝 DSA Partner Portal</option>
+                <option value="employee">💼 Employee CRM</option>
+                <option value="banker">🏦 Banker/NBFC Panel</option>
+                <option value="admin">🎛️ Master Admin Panel</option>
+            </select>
+            <button onclick="openModal('universalAppModal')" class="hidden sm:inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-4 py-2 rounded-xl transition duration-200 shadow-md shadow-blue-500/10">Apply Now</button>
+        </div>
+    </nav>
+
+    <!-- MAIN VIEW CONTAINER -->
+    <main id="viewContainer" class="min-h-screen">
+        
+        <!-- SECTION 1: HOME PAGE VIEW -->
+        <section id="homeView" class="view-panel">
+            <!-- Hero Grid -->
+            <div class="max-w-7xl mx-auto px-6 py-12 lg:py-20 grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <span class="inline-flex items-center gap-1.5 bg-blue-50 border border-blue-200 text-blue-700 px-3 py-1 rounded-full text-xs font-semibold">
+                        <span class="w-1.5 h-1.5 bg-blue-600 rounded-full animate-pulse"></span> India's Premier Financial Distribution Architecture
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-none">
+                        One Platform. <br><span class="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Every Financial Choice.</span>
+                    </h1>
+                    <p class="text-slate-600 text-lg max-w-xl">
+                        Ruloans, Andromeda और MyMoneyMantra की तर्ज पर डिज़ाइन किया गया भारत का सबसे एडवांस यूनिवर्सल लेंडिंग प्लेटफॉर्म। एक बार प्रोफाइल बनाएं, मल्टीपल बैंक से बेस्ट ऑफर्स पाएं।
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button onclick="openModal('universalAppModal')" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition">Get Started <i class="fas fa-arrow-right ml-2 text-xs"></i></button>
+                        <button onclick="document.getElementById('partnerSection').scrollIntoView({behavior: 'smooth'})" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold px-6 py-3 rounded-xl shadow-sm transition">Become a Partner</button>
+                    </div>
+                </div>
+                <!-- Interactive Quick EMI Calculator -->
+                <div class="glass p-6 rounded-2xl shadow-xl border border-slate-200/60 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="font-bold text-slate-800 text-lg"><i class="fas fa-calculator text-blue-600 mr-2"></i> Instant EMI Calculator</h3>
+                        <span class="text-xs bg-slate-100 text-slate-600 font-medium px-2 py-0.5 rounded-full">Estimated</span>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Loan Amount (₹)</label>
+                        <div class="flex items-center justify-between text-xl font-bold text-slate-800 mb-1">
+                            <span id="amountLabel">10,00,000</span>
+                        </div>
+                        <input type="range" id="loanAmount" min="100000" max="10000000" step="50000" value="1000000" oninput="calculateEMI()" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Interest Rate (% P.A.)</label>
+                        <div class="flex items-center justify-between text-xl font-bold text-slate-800 mb-1">
+                            <span id="rateLabel">10.5</span>
+                        </div>
+                        <input type="range" id="loanRate" min="5" max="25" step="0.1" value="10.5" oninput="calculateEMI()" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Tenure (Years)</label>
+                        <div class="flex items-center justify-between text-xl font-bold text-slate-800 mb-1">
+                            <span id="tenureLabel">5</span>
+                        </div>
+                        <input type="range" id="loanTenure" min="1" max="30" step="1" value="5" oninput="calculateEMI()" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                    </div>
+                    <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white p-4 rounded-xl flex items-center justify-between mt-4">
+                        <div>
+                            <p class="text-slate-400 text-xs font-medium uppercase tracking-wider">Monthly EMI</p>
+                            <p class="text-2xl font-black" id="emiResult">₹ 21,494</p>
+                        </div>
+                        <button onclick="openModal('universalAppModal')" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-2 rounded-lg transition uppercase tracking-wider">Apply Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Financial Active Products Grid -->
+            <div class="bg-slate-100/60 border-y border-slate-200/50 py-16 px-6">
+                <div class="max-w-7xl mx-auto space-y-10">
+                    <div class="text-center space-y-2">
+                        <h2 class="text-3xl font-extrabold text-slate-900">Our Core Financial Suites</h2>
+                        <p class="text-slate-500 text-sm max-w-md mx-auto">Instant digitally verified loans with minimum documents turnaround time.</p>
+                    </div>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Card 1 -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition group">
+                            <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 text-xl group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 mb-4"><i class="fas fa-user-tie"></i></div>
+                            <h4 class="font-bold text-slate-800 text-lg mb-1">Personal Loan</h4>
+                            <p class="text-slate-500 text-xs leading-relaxed mb-4">Unsecured funding for medical emergencies, weddings, travel or personal requirements.</p>
+                            <button onclick="openModal('universalAppModal')" class="text-sm font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1.5">Apply Digitally <i class="fas fa-chevron-right text-[10px]"></i></button>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition group">
+                            <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600 text-xl group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300 mb-4"><i class="fas fa-chart-line"></i></div>
+                            <h4 class="font-bold text-slate-800 text-lg mb-1">Business Loan</h4>
+                            <p class="text-slate-500 text-xs leading-relaxed mb-4">Expand your business scale, stock inventory, or manage seamless cash flow pipelines.</p>
+                            <button onclick="openModal('universalAppModal')" class="text-sm font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5">Apply Digitally <i class="fas fa-chevron-right text-[10px]"></i></button>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition group">
+                            <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 text-xl group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300 mb-4"><i class="fas fa-home"></i></div>
+                            <h4 class="font-bold text-slate-800 text-lg mb-1">Home Loan</h4>
+                            <p class="text-slate-500 text-xs leading-relaxed mb-4">Competitive lower ROI home financing pipelines to build your ultimate dream residence.</p>
+                            <button onclick="openModal('universalAppModal')" class="text-sm font-bold text-emerald-600 hover:text-emerald-800 flex items-center gap-1.5">Apply Digitally <i class="fas fa-chevron-right text-[10px]"></i></button>
+                        </div>
+                        <!-- Card 4 -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition group">
+                            <div class="w-12 h-12 bg-rose-50 rounded-xl flex items-center justify-center text-rose-600 text-xl group-hover:bg-rose-600 group-hover:text-white transition-all duration-300 mb-4"><i class="fas fa-credit-card"></i></div>
+                            <h4 class="font-bold text-slate-800 text-lg mb-1">Credit Card</h4>
+                            <p class="text-slate-500 text-xs leading-relaxed mb-4">Handpicked rewards, lounge access, air-miles and instant approval credit cards.</p>
+                            <button onclick="openModal('universalAppModal')" class="text-sm font-bold text-rose-600 hover:text-rose-800 flex items-center gap-1.5">Apply Digitally <i class="fas fa-chevron-right text-[10px]"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- B2B Strategic Partnership Channels Section -->
+            <div id="partnerSection" class="max-w-7xl mx-auto px-6 py-16 space-y-12">
+                <div class="text-center space-y-2">
+                    <h2 class="text-3xl font-extrabold text-slate-900">B2B Strategic Partnership Channels</h2>
+                    <p class="text-slate-500 text-sm max-w-xl mx-auto">Join India's fastest growing fintech alliance. Pick your strategic onboarding operational model.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Partner Box 1 -->
+                    <div class="bg-gradient-to-b from-slate-900 to-indigo-950 rounded-2xl p-6 text-white space-y-4 shadow-xl relative overflow-hidden">
+                        <div class="absolute right-0 bottom-0 text-white/5 text-9xl transform translate-x-10 translate-y-10"><i class="fas fa-handshake"></i></div>
+                        <span class="bg-blue-500/20 text-blue-400 border border-blue-500/30 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">Direct Sales Agent</span>
+                        <h3 class="text-xl font-bold">Become DSA Partner</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">हाई-पेआउट कमीशन, डिजिटल लीड डैशबोर्ड, रियल-टाइम ट्रैकिंग और ऑन-टाइम बैंक पेआउट सेटलमेंट इंजन।</p>
+                        <button onclick="handleRoleSwitch('dsa')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-2.5 rounded-xl transition shadow-md shadow-blue-500/20">Register as DSA</button>
+                    </div>
+                    <!-- Partner Box 2 -->
+                    <div class="bg-gradient-to-b from-slate-900 to-indigo-950 rounded-2xl p-6 text-white space-y-4 shadow-xl relative overflow-hidden">
+                        <div class="absolute right-0 bottom-0 text-white/5 text-9xl transform translate-x-10 translate-y-10"><i class="fas fa-store"></i></div>
+                        <span class="bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">Franchise Business</span>
+                        <h3 class="text-xl font-bold">Become Franchise Partner</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">अपने शहर या ज़िले में हमारा एक्सक्लूसिव डिजिटल / फिजिकल स्टोर खोलें और मल्टी-लेवल डिस्ट्रीब्यूशन नेटवर्क चलाएं।</p>
+                        <button onclick="alert('Franchise Module Request Logged Form Successfully.')" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm py-2.5 rounded-xl transition shadow-md shadow-amber-500/20">Apply Franchise</button>
+                    </div>
+                    <!-- Partner Box 3 -->
+                    <div class="bg-gradient-to-b from-slate-900 to-indigo-950 rounded-2xl p-6 text-white space-y-4 shadow-xl relative overflow-hidden">
+                        <div class="absolute right-0 bottom-0 text-white/5 text-9xl transform translate-x-10 translate-y-10"><i class="fas fa-university"></i></div>
+                        <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">Banking / NBFC API</span>
+                        <h3 class="text-xl font-bold">Become Banking Partner</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">बैंक और NBFC हमारे लेंडिंग इंजन के साथ डायरेक्ट API इंटीग्रेशन करके अपनी क्रेडिट बुक और एयूएम बढ़ाएं।</p>
+                        <button onclick="handleRoleSwitch('banker')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-2.5 rounded-xl transition shadow-md shadow-emerald-500/20">Integrate APIs</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: CUSTOMER DASHBOARD MODULE -->
+        <section id="customerView" class="view-panel hidden max-w-7xl mx-auto px-6 py-8 space-y-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-slate-200 pb-4 gap-4">
+                <div>
+                    <h2 class="text-2xl font-black text-slate-800">Welcome Back, Customer Dashboard</h2>
+                    <p class="text-slate-500 text-xs font-medium uppercase tracking-wider">Universal Digital Lending Protocol Profile</p>
+                </div>
+                <button onclick="openModal('universalAppModal')" class="bg-blue-600 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg"><i class="fas fa-plus mr-2"></i> New Product Application</button>
+            </div>
+            <!-- Customer Blocks -->
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="md:col-span-1 space-y-3">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-4 flex items-center gap-3">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-lg font-black">A</div>
+                        <div>
+                            <p class="font-bold text-slate-800 text-sm">Aashish</p>
+                            <p class="text-slate-400 text-[11px] font-semibold">Verified Profile ✓</p>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-2 flex flex-col font-medium text-xs text-slate-600">
+                        <a href="#" class="p-2.5 bg-blue-50 text-blue-600 rounded-xl font-bold"><i class="fas fa-folder-open mr-2 w-4"></i> My Applications</a>
+                        <a href="#" class="p-2.5 hover:bg-slate-50 rounded-xl transition"><i class="fas fa-id-card mr-2 w-4"></i> Document Vault</a>
+                        <a href="#" class="p-2.5 hover:bg-slate-50 rounded-xl transition"><i class="fas fa-ticket-alt mr-2 w-4"></i> Support Tickets</a>
+                    </div>
+                </div>
+                <!-- Main Board Data -->
+                <div class="md:col-span-3 space-y-4">
+                    <h3 class="font-bold text-slate-800">Active Applications Tracker</h3>
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
+                                    <th class="p-4">App ID</th>
+                                    <th class="p-4">Product Type</th>
+                                    <th class="p-4">Target Institution</th>
+                                    <th class="p-4">Requested Value</th>
+                                    <th class="p-4">Application Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+                                <tr>
+                                    <td class="p-4 font-bold text-blue-600">APP-2026-9021</td>
+                                    <td class="p-4">Personal Loan</td>
+                                    <td class="p-4">HDFC Bank</td>
+                                    <td class="p-4 font-bold">₹ 5,00,000</td>
+                                    <td class="p-4"><span class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full font-bold text-[10px] uppercase tracking-wide">Bank Processing</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-bold text-blue-600">APP-2026-4412</td>
+                                    <td class="p-4">Credit Card</td>
+                                    <td class="p-4">ICICI Bank</td>
+                                    <td class="p-4 font-bold">Rubyx Visa</td>
+                                    <td class="p-4"><span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full font-bold text-[10px] uppercase tracking-wide">Disbursed / Issued</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: DSA PARTNER PORTAL MODULE -->
+        <section id="dsaView" class="view-panel hidden max-w-7xl mx-auto px-6 py-8 space-y-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-slate-200 pb-4 gap-4">
+                <div>
+                    <h2 class="text-2xl font-black text-slate-800">DSA Channel Partner Terminal</h2>
+                    <p class="text-slate-500 text-xs font-medium uppercase tracking-wider">Strategic Sourcing Network</p>
+                </div>
+                <button onclick="openModal('leadModal')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg transition"><i class="fas fa-paper-plane mr-2"></i> Submit Customer Lead</button>
+            </div>
+            
+            <!-- Matrix KPI Cards Grid -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <p class="text-slate-400 text-[10px] font-bold uppercase tracking-wider">Total Disbursed Volume</p>
+                    <p class="text-xl font-black text-slate-800 mt-1">₹ 2.45 Crores</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <p class="text-slate-400 text-[10px] font-bold uppercase tracking-wider">Total Commission Earned</p>
+                    <p class="text-xl font-black text-emerald-600 mt-1">₹ 3,67,500</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <p class="text-slate-400 text-[10px] font-bold uppercase tracking-wider">Unpaid Wallet Balance</p>
+                    <p class="text-xl font-black text-amber-600 mt-1">₹ 42,000</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <p class="text-slate-400 text-[10px] font-bold uppercase tracking-wider">Active Sourced Leads</p>
+                    <p class="text-xl font-black text-blue-600 mt-1">18 Leads</p>
+                </div>
+            </div>
+
+            <!-- Incentive Campaigns & Offers Banners -->
+            <div class="bg-gradient-to-r from-indigo-900 via-indigo-950 to-slate-900 text-white p-6 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 relative overflow-hidden shadow-xl border border-white/5">
+                <div class="space-y-1 z-10">
+                    <span class="bg-rose-500 text-white text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md">Monsoon Bonanza Campaign</span>
+                    <h4 class="text-lg font-bold">Extra 0.25% Payout Incentive Structure on Home Loans!</h4>
+                    <p class="text-xs text-slate-300">Achieve logging targets of ₹ 2 Cr before end of month to unlock elite club payouts tier.</p>
+                </div>
+                <button class="bg-white text-indigo-950 font-black text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl shadow-lg whitespace-nowrap hover:bg-slate-50 transition z-10">View Leaderboard</button>
+            </div>
+        </section>
+
+        <!-- SECTION 4: EMPLOYEE CRM CRM MODULE -->
+        <section id="employeeView" class="view-panel hidden max-w-7xl mx-auto px-6 py-8 space-y-6">
+            <div class="border-b border-slate-200 pb-4">
+                <h2 class="text-2xl font-black text-slate-800">Internal Enterprise Employee CRM Portal</h2>
+                <p class="text-slate-500 text-xs font-medium uppercase tracking-wider">Lead Fulfillment Operations System</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-6">
+                <!-- Left Queue -->
+                <div class="lg:col-span-2 space-y-4">
+                    <h3 class="font-bold text-slate-800 flex items-center gap-2"><i class="fas fa-list-check text-blue-600"></i> My Assigned Work Pipeline Queue</h3>
+                    <div class="space-y-3">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between shadow-sm">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-sm text-slate-800">Rajesh Kumar Shah</span>
+                                    <span class="bg-rose-100 text-rose-800 text-[9px] font-black uppercase px-2 py-0.5 rounded">Documents Pending</span>
+                                </div>
+                                <p class="text-xs text-slate-500">Product: <span class="font-semibold text-slate-700">Business Loan (₹ 25 Lakhs)</span> | Sourced Via: <span class="font-semibold text-slate-700">DSA-9011</span></p>
+                            </div>
+                            <button onclick="alert('Verification logs and tracking screens initialized.')" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-lg transition">Verify Docs</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right Targets Stats -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-4 shadow-sm h-fit">
+                    <h4 class="font-bold text-slate-800 border-b border-slate-100 pb-2">Target & Pipeline Performance Analytics</h4>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-xs text-slate-500 font-bold mb-1"><span>Monthly Conversion Target</span> <span>72% Met</span></div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="w-[72%] h-full bg-blue-600"></div></div>
+                        </div>
+                        <div class="border-t border-slate-100 pt-3 flex justify-between text-center">
+                            <div><p class="text-[10px] text-slate-400 uppercase font-bold">Logged</p><p class="text-base font-black text-slate-800">14</p></div>
+                            <div><p class="text-[10px] text-slate-400 uppercase font-bold">Approved</p><p class="text-base font-black text-emerald-600">09</p></div>
+                            <div><p class="text-[10px] text-slate-400 uppercase font-bold">Rejected</p><p class="text-base font-black text-rose-600">02</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: BANKER / NBFC PARTNER MODULE -->
+        <section id="bankerView" class="view-panel hidden max-w-7xl mx-auto px-6 py-8 space-y-6">
+            <div class="border-b border-slate-200 pb-4">
+                <h2 class="text-2xl font-black text-slate-800">Banker / NBFC Underwriter Credit Panel</h2>
+                <p class="text-slate-500 text-xs font-medium uppercase tracking-wider">Institutional Co-Lending Core Connection</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                <div class="p-4 bg-slate-50 border-b border-slate-200 font-bold text-sm text-slate-700">Assigned Credit Cases Queue</div>
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
+                            <th class="p-4">Case Token</th>
+                            <th class="p-4">Applicant Name</th>
+                            <th class="p-4">Financial Product</th>
+                            <th class="p-4">Risk Profile Amount</th>
+                            <th class="p-4">Underwriting Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+                        <tr>
+                            <td class="p-4 font-bold text-blue-600">CASE-HDFC-9901</td>
+                            <td class="p-4 text-slate-900 font-bold">Megha Fin-Services (ITR Route)</td>
+                            <td class="p-4">Working Capital OD</td>
+                            <td class="p-4 font-bold">₹ 1.20 Crore</td>
+                            <td class="p-4 flex gap-2">
+                                <button onclick="alert('Case Approved status pushed to system channels.')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold px-2 py-1 rounded">Approve</button>
+                                <button onclick="alert('Deficiency checklist shared back to Sourcing Executive employee.')" class="bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-bold px-2 py-1 rounded">Raise Query</button>
+                                <button onclick="alert('Case marked rejected.')" class="bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold px-2 py-1 rounded">Reject</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 6: MASTER ADMIN PANEL -->
+        <section id="adminView" class="view-panel hidden max-w-7xl mx-auto px-6 py-8 space-y-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-slate-200 pb-4 gap-4">
+                <div>
+                    <h2 class="text-2xl font-black text-slate-800">Master Enterprise Control Admin Control Center</h2>
+                    <p class="text-slate-500 text-xs font-medium uppercase tracking-wider">Global System Infrastructure Configuration Monitor</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button class="bg-slate-900 text-white font-bold text-xs px-3 py-2 rounded-xl border border-slate-700 shadow"><i class="fas fa-sliders-h mr-1.5"></i> Global Config Settings</button>
+                    <button class="bg-blue-600 text-white font-bold text-xs px-3 py-2 rounded-xl shadow"><i class="fas fa-file-invoice-dollar mr-1.5"></i> Commission Config Rules</button>
+                </div>
+            </div>
+
+            <!-- Global Matrix Aggregates charts -->
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <span class="text-slate-400 text-[9px] font-bold uppercase tracking-wider block">Total Ecosystem Leads</span>
+                    <span class="text-lg font-black text-slate-800 block mt-1">42,901</span>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <span class="text-slate-400 text-[9px] font-bold uppercase tracking-wider block">Onboarded DSAs</span>
+                    <span class="text-lg font-black text-indigo-600 block mt-1">3,412 Partners</span>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <span class="text-slate-400 text-[9px] font-bold uppercase tracking-wider block">Bank integrations</span>
+                    <span class="text-lg font-black text-emerald-600 block mt-1">42 Live APIs</span>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <span class="text-slate-400 text-[9px] font-bold uppercase tracking-wider block">AUM Disbursed Book</span>
+                    <span class="text-lg font-black text-slate-900 block mt-1">₹ 418.50 Cr</span>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm col-span-2 lg:col-span-1">
+                    <span class="text-slate-400 text-[9px] font-bold uppercase tracking-wider block">Net System Revenue</span>
+                    <span class="text-lg font-black text-blue-600 block mt-1">₹ 62.15 Lakhs</span>
+                </div>
+            </div>
+
+            <!-- Smart Auto Distribution Rules Engine Interface Setup -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <h3 class="font-extrabold text-slate-800 text-sm flex items-center gap-2"><i class="fas fa-bolt text-amber-500"></i> Smart Lead Distribution Matrix & SLA Re-assignment Engine</h3>
+                    <span class="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full font-bold">System Online</span>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6 text-xs">
+                    <div class="space-y-1.5">
+                        <label class="block font-bold text-slate-600 uppercase">Core Assignment Strategy Engine</label>
+                        <select class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium text-slate-700">
+                            <option>Hybrid Automation Framework (City Wise + Product Specialization)</option>
+                            <option>Manual Round-Robin Overwrite System Pipeline</option>
+                            <option>Strict Performance Scoring Rank Engine Priority</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="block font-bold text-slate-600 uppercase">SLA Breach Re-assignment Timeout Limit</label>
+                        <select class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium text-slate-700">
+                            <option>4 Working Hours (High Priority Alert Escalation)</option>
+                            <option>12 Working Hours Pipeline Hold</option>
+                            <option>24 Hours Extended Breach Cycle Window</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="block font-bold text-slate-600 uppercase">System Fallback Assignment Destination</label>
+                        <select class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium text-slate-700">
+                            <option>Route Directly Back to Admin Pool Core Queue</option>
+                            <option>Trigger Top Rated Elite Super DSA Partner Account</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="alert('Automated Distribution Mapping Configuration Rules Saved Successfully.')" class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow transition">Save Routing System Parameters</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- UI MODALS LAYERS MODALS LAYERS -->
+    
+    <!-- MODAL 1: UNIVERSAL MASTER APPLICATION FORM -->
+    <div id="universalAppModal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100 flex flex-col">
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
+                <div>
+                    <h3 class="text-xl font-black text-slate-900">Universal Digital Application Platform System</h3>
+                    <p class="text-slate-400 text-xs">Fill once. Onboard across 40+ Top Banks and NBFCs simultaneously.</p>
+                </div>
+                <button onclick="closeModal('universalAppModal')" class="w-8 h-8 rounded-full bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition"><i class="fas fa-times"></i></button>
+            </div>
+            <form class="p-6 space-y-6 text-xs text-slate-700" onsubmit="event.preventDefault(); alert('Universal Application Data Securely Captured & Routed into Admin Engine.'); closeModal('universalAppModal');">
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="space-y-1.5"><label class="block font-bold text-slate-600 uppercase">Applicant Full Name *</label><input type="text" required placeholder="Aashish" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
+                    <div class="space-y-1.5"><label class="block font-bold text-slate-600 uppercase">Mobile Authentication Number *</label><input type="tel" required placeholder="Enter Mobile" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="space-y-1.5"><label class="block font-bold text-slate-600 uppercase">Select Targeted Loan Product *</label>
+                        <select class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-700 font-medium">
+                            <option>Personal Loan Suite</option><option>Business Finance Suite</option><option>Home Loan Suite</option><option>Credit Cards Portfolio</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1.5"><label class="block font-bold text-slate-600 uppercase">Gross Monthly Income (INR) *</label><input type="number" required placeholder="e.g. 75000" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
+                </div>
+                
+                <!-- Central Document Upload Module Vault -->
+                <div class="border border-dashed border-slate-200 bg-slate-50 p-4 rounded-2xl space-y-3">
+                    <p class="font-bold text-slate-700 text-xs flex items-center gap-1.5"><i class="fas fa-shield-halved text-blue-600"></i> Central Document Upload Engine Vault</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <label class="bg-white border border-slate-200 p-2.5 rounded-xl flex flex-col items-center justify-center text-center cursor-pointer hover:border-blue-500 transition shadow-sm">
+                            <i class="fas fa-file-pdf text-slate-400 text-base mb-1"></i> <span class="font-bold text-[10px] text-slate-700">PAN Card PDF</span> <input type="file" class="hidden">
+                        </label>
+                        <label class="bg-white border border-slate-200 p-2.5 rounded-xl flex flex-col items-center justify-center text-center cursor-pointer hover:border-blue-500 transition shadow-sm">
+                            <i class="fas fa-file-invoice text-slate-400 text-base mb-1"></i> <span class="font-bold text-[10px] text-slate-700">Aadhaar Card File</span> <input type="file" class="hidden">
+                        </label>
+                        <label class="bg-white border border-slate-200 p-2.5 rounded-xl flex flex-col items-center justify-center text-center cursor-pointer hover:border-blue-500 transition shadow-sm col-span-2 sm:col-span-1">
+                            <i class="fas fa-university text-slate-400 text-base mb-1"></i> <span class="font-bold text-[10px] text-slate-700">Bank Statement</span> <input type="file" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl flex items-start gap-2.5">
+                    <input type="checkbox" required class="mt-0.5 accent-blue-600 cursor-pointer">
+                    <p class="text-[10px] text-slate-500 leading-relaxed font-medium">मैं यह प्रमाणित करता हूँ कि ऊपर दी गई सभी जानकारी पूरी तरह से सही है। मैं क्रेडिट ब्यूरो (CIBIL) स्कोर की जाँच करने और बैंकिंग पार्टनर्स के साथ साझा करने की पूरी सहमति देता हूँ।</p>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black text-xs uppercase tracking-wider py-3.5 rounded-xl shadow-xl transition shadow-blue-500/10">Submit Master Profile Application</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: INSTANT CALLBACK POPUP -->
+    <div id="callbackModal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-sm p-6 shadow-2xl border border-slate-100 space-y-4">
+            <div class="flex justify-between items-center">
+                <h4 class="font-black text-slate-900 text-base flex items-center gap-2"><i class="fas fa-headset text-blue-600"></i> Request Callback</h4>
+                <button onclick="closeModal('callbackModal')" class="text-slate-400 hover:text-slate-600 text-sm cursor-pointer"><i class="fas fa-times"></i></button>
+            </div>
+            <form class="space-y-3 text-xs" onsubmit="event.preventDefault(); alert('Callback request triggered. System allocation assigned to senior desk employee.'); closeModal('callbackModal');">
+                <input type="tel" required placeholder="Enter Contact Mobile Number" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800">
+                <button type="submit" class="w-full bg-slate-900 text-white font-bold py-2.5 rounded-xl transition">Connect Me Instantly</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: DSA PARTNER LEAD FORM -->
+    <div id="leadModal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-md p-6 shadow-2xl border border-slate-100 space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <h4 class="font-black text-slate-900 text-base flex items-center gap-2"><i class="fas fa-paper-plane text-indigo-600"></i> Submit New Lead Parameters</h4>
+                <button onclick="closeModal('leadModal')" class="text-slate-400 hover:text-slate-600 text-sm cursor-pointer"><i class="fas fa-times"></i></button>
+            </div>
+            <form class="space-y-3 text-xs text-slate-700" onsubmit="event.preventDefault(); alert('Lead submitted successfully into distribution matrix logic.'); closeModal('leadModal');">
+                <div class="space-y-1"><label class="font-bold text-slate-600 uppercase">Customer Full Name</label><input type="text" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5"></div>
+                <div class="space-y-1"><label class="font-bold text-slate-600 uppercase">Mobile Number</label><input type="tel" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5"></div>
+                <div class="space-y-1"><label class="font-bold text-slate-600 uppercase">Lead Sourcing City Location</label><input type="text" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5"></div>
+                <button type="submit" class="w-full bg-indigo-600 text-white font-bold py-3 rounded-xl shadow transition mt-2">Log Lead Parameters</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE SCRIPTS CONTROL LOGIC -->
+    <script>
+        // Modal State Managers
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); document.getElementById(id).classList.add('flex'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); document.getElementById(id).classList.remove('flex'); }
+
+        // Switch Engine Layers View Portal
+        function switchView(viewName) {
+            document.querySelectorAll('.view-panel').forEach(panel => panel.classList.add('hidden'));
+            document.getElementById(viewName + 'View').classList.remove('hidden');
+            document.getElementById('roleSelector').value = viewName;
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Dropdown Role Redirect Action Map
+        function handleRoleSwitch(value) {
+            switchView(value);
+        }
+
+        // Live Frontend Calculator Algorithms Engine formulas
+        function calculateEMI() {
+            const principal = parseFloat(document.getElementById('loanAmount').value);
+            const rawRate = parseFloat(document.getElementById('loanRate').value);
+            const tenureYears = parseInt(document.getElementById('loanTenure').value);
+
+            document.getElementById('amountLabel').innerText = principal.toLocaleString('en-IN');
+            document.getElementById('rateLabel').innerText = rawRate;
+            document.getElementById('tenureLabel').innerText = tenureYears;
+
+            const monthlyRate = (rawRate / 12) / 100;
+            const totalMonths = tenureYears * 12;
+
+            // Math execution
+            const emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) / (Math.pow(1 + monthlyRate, totalMonths) - 1);
+            document.getElementById('emiResult').innerText = "₹ " + Math.round(emi).toLocaleString('en-IN');
+        }
+
+        // Bootstrap triggers
+        window.onload = function() {
+            calculateEMI();
+        }
+    </script>
+</body>
+</html>

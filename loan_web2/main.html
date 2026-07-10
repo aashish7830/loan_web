@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fintech Extended Suites</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .premium-card {
+            background: #ffffff;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .premium-card:hover {
+            border-color: #2563eb;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -5px rgba(37, 99, 235, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans antialiased text-slate-800">
+
+    <!-- 1. FINANCIAL PRODUCTS SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center space-y-3 mb-12">
+            <span class="text-blue-600 font-bold text-xs uppercase tracking-widest bg-blue-50 px-3 py-1 rounded-full">Our Portfolio</span>
+            <h2 class="text-3xl font-black text-slate-900 sm:text-4xl">Explore Financial Products</h2>
+            <p class="text-slate-500 text-sm max-w-xl mx-auto">अपनी ज़रूरत के अनुसार सही प्रोडक्ट चुनें और डिजिटल प्रोसेस के साथ आगे बढ़ें।</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Product Loop Items -->
+            <div onclick="alert('Redirecting to Personal Loan Detail Page...')" class="premium-card p-5 rounded-2xl cursor-pointer transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-lg mb-4"><i class="fas fa-user-tie"></i></div>
+                    <h3 class="font-bold text-slate-900 text-base mb-1">Personal Loan</h3>
+                    <p class="text-slate-500 text-xs leading-relaxed">Instant funds for personal milestones.</p>
+                </div>
+                <span class="text-blue-600 font-bold text-xs mt-4 inline-flex items-center gap-1">Learn More <i class="fas fa-chevron-right text-[10px]"></i></span>
+            </div>
+
+            <div onclick="alert('Redirecting to Business Loan Detail Page...')" class="premium-card p-5 rounded-2xl cursor-pointer transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center text-lg mb-4"><i class="fas fa-chart-line"></i></div>
+                    <h3 class="font-bold text-slate-900 text-base mb-1">Business Loan</h3>
+                    <p class="text-slate-500 text-xs leading-relaxed">Fuel your company business growth.</p>
+                </div>
+                <span class="text-blue-600 font-bold text-xs mt-4 inline-flex items-center gap-1">Learn More <i class="fas fa-chevron-right text-[10px]"></i></span>
+            </div>
+
+            <div onclick="alert('Redirecting to Home Loan Detail Page...')" class="premium-card p-5 rounded-2xl cursor-pointer transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-lg mb-4"><i class="fas fa-home"></i></div>
+                    <h3 class="font-bold text-slate-900 text-base mb-1">Home Loan</h3>
+                    <p class="text-slate-500 text-xs leading-relaxed">Financing options for dream homes.</p>
+                </div>
+                <span class="text-blue-600 font-bold text-xs mt-4 inline-flex items-center gap-1">Learn More <i class="fas fa-chevron-right text-[10px]"></i></span>
+            </div>
+
+            <div onclick="alert('Redirecting to LAP Detail Page...')" class="premium-card p-5 rounded-2xl cursor-pointer transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-lg mb-4"><i class="fas fa-building"></i></div>
+                    <h3 class="font-bold text-slate-900 text-base mb-1">Loan Against Property</h3>
+                    <p class="text-slate-500 text-xs leading-relaxed">Unlock the liquidity value of property.</p>
+                </div>
+                <span class="text-blue-600 font-bold text-xs mt-4 inline-flex items-center gap-1">Learn More <i class="fas fa-chevron-right text-[10px]"></i></span>
+            </div>
+
+            <div onclick="alert('Redirecting to Credit Card Detail Page...')" class="premium-card p-5 rounded-2xl cursor-pointer transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 bg-rose-50 text-rose-600 rounded-xl flex items-center justify-center text-lg mb-4"><i class="fas fa-credit-card"></i></div>
+                    <h3 class="font-bold text-slate-900 text-base mb-1">Credit Card</h3>
+                    <p class="text-slate-500 text-xs leading-relaxed">Curated premium rewards & privileges.</p>
+                </div>
+                <span class="text-blue-600 font-bold text-xs mt-4 inline-flex items-center gap-1">Learn More <i class="fas fa-chevron-right text-[10px]"></i></span>
+            </div>
+
+            <div onclick="alert('Redirecting to Gold Loan Detail Page...')" class="premium-card p-5 rounded-2xl cursor-pointer transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 bg-yellow-50 text-yellow-600 rounded-xl flex items-center justify-center text-lg mb-4"><i class="fas fa-coins"></i></div>
+                    <h3 class="font-bold text-slate-900 text-base mb-1">Gold Loan</h3>
+                    <p class="text-slate-500 text-xs leading-relaxed">Instant approval against gold assets.</p>
+                </div>
+                <span class="text-blue-600 font-bold text-xs mt-4 inline-flex items-center gap-1">Learn More <i class="fas fa-chevron-right text-[10px]"></i></span>
+            </div>
+
+            <div onclick="alert('Redirecting to Education Loan Detail Page...')" class="premium-card p-5 rounded-2xl cursor-pointer transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 bg-cyan-50 text-cyan-600 rounded-xl flex items-center justify-center text-lg mb-4"><i class="fas fa-graduation-cap"></i></div>
+                    <h3 class="font-bold text-slate-900 text-base mb-1">Education Loan</h3>
+                    <p class="text-slate-500 text-xs leading-relaxed">Fund global academic aspirations.</p>
+                </div>
+                <span class="text-blue-600 font-bold text-xs mt-4 inline-flex items-center gap-1">Learn More <i class="fas fa-chevron-right text-[10px]"></i></span>
+            </div>
+
+            <div onclick="alert('Redirecting to Car Loan Detail Page...')" class="premium-card p-5 rounded-2xl cursor-pointer transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-lg mb-4"><i class="fas fa-car"></i></div>
+                    <h3 class="font-bold text-slate-900 text-base mb-1">Car Loan</h3>
+                    <p class="text-slate-500 text-xs leading-relaxed">Drive home your ideal dream vehicle.</p>
+                </div>
+                <span class="text-blue-600 font-bold text-xs mt-4 inline-flex items-center gap-1">Learn More <i class="fas fa-chevron-right text-[10px]"></i></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. WHY CHOOSE US SECTION -->
+    <div class="bg-white border-y border-slate-200 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-black text-slate-900">Why Choose Us</h2>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-6 gap-6 text-center">
+                <div class="p-4 space-y-2">
+                    <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center text-xl mx-auto"><i class="fas fa-percent"></i></div>
+                    <h4 class="font-bold text-sm text-slate-900">Lowest Interest</h4>
+                </div>
+                <div class="p-4 space-y-2">
+                    <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center text-xl mx-auto"><i class="fas fa-bolt"></i></div>
+                    <h4 class="font-bold text-sm text-slate-900">Fast Approval</h4>
+                </div>
+                <div class="p-4 space-y-2">
+                    <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center text-xl mx-auto"><i class="fas fa-university"></i></div>
+                    <h4 class="font-bold text-sm text-slate-900">100+ Banks</h4>
+                </div>
+                <div class="p-4 space-y-2">
+                    <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-full flex items-center justify-center text-xl mx-auto"><i class="fas fa-hand-holding-dollar"></i></div>
+                    <h4 class="font-bold text-sm text-slate-900">No Hidden Charges</h4>
+                </div>
+                <div class="p-4 space-y-2">
+                    <div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-full flex items-center justify-center text-xl mx-auto"><i class="fas fa-user-tie"></i></div>
+                    <h4 class="font-bold text-sm text-slate-900">Dedicated RM</h4>
+                </div>
+                <div class="p-4 space-y-2">
+                    <div class="w-12 h-12 bg-rose-50 text-rose-600 rounded-full flex items-center justify-center text-xl mx-auto"><i class="fas fa-shield-halved"></i></div>
+                    <h4 class="font-bold text-sm text-slate-900">100% Secure</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. PARTNER B2B SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-black text-slate-900">Ecosystem Strategic Partnerships</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- DSA Partner Card -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div class="space-y-3">
+                    <span class="text-xs bg-blue-50 text-blue-700 font-bold uppercase tracking-wider px-2.5 py-1 rounded">B2B Network</span>
+                    <h3 class="text-xl font-bold text-slate-900">Become DSA Partner</h3>
+                    <ul class="text-xs text-slate-500 space-y-2 pt-2">
+                        <li><i class="fas fa-check text-emerald-500 mr-2"></i> Highest Industry Commission Payouts</li>
+                        <li><li><i class="fas fa-check text-emerald-500 mr-2"></i> Dedicated Digital CRM Sourcing Vault</li>
+                    </ul>
+                </div>
+                <button onclick="alert('DSA Application Framework Triggered!')" class="w-full mt-6 bg-slate-900 text-white font-bold text-xs py-3 rounded-xl hover:bg-slate-800 transition">Register Now</button>
+            </div>
+
+            <!-- Franchise Partner Card -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div class="space-y-3">
+                    <span class="text-xs bg-indigo-50 text-indigo-700 font-bold uppercase tracking-wider px-2.5 py-1 rounded">Exclusive Store</span>
+                    <h3 class="text-xl font-bold text-slate-900">Become Franchise</h3>
+                    <ul class="text-xs text-slate-500 space-y-2 pt-2">
+                        <li><i class="fas fa-check text-emerald-500 mr-2"></i> District-wide Exclusive Mapping Monopoly</li>
+                        <li><i class="fas fa-check text-emerald-500 mr-2"></i> Full Branch Branding Content Logistics Support</li>
+                    </ul>
+                </div>
+                <button onclick="alert('Franchise Request Form Opened!')" class="w-full mt-6 bg-blue-600 text-white font-bold text-xs py-3 rounded-xl hover:bg-blue-700 transition">Apply Franchise</button>
+            </div>
+
+            <!-- Banking Partner Card -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div class="space-y-3">
+                    <span class="text-xs bg-emerald-50 text-emerald-700 font-bold uppercase tracking-wider px-2.5 py-1 rounded">Institutional API</span>
+                    <h3 class="text-xl font-bold text-slate-900">Become Banking Partner</h3>
+                    <ul class="text-xs text-slate-500 space-y-2 pt-2">
+                        <li><i class="fas fa-check text-emerald-500 mr-2"></i> Direct API Credit Book Integrations</li>
+                        <li><i class="fas fa-check text-emerald-500 mr-2"></i> Automated Soft KYC Verification Engines</li>
+                    </ul>
+                </div>
+                <button onclick="alert('Institutional API Docs Initialized!')" class="w-full mt-6 bg-emerald-600 text-white font-bold text-xs py-3 rounded-xl hover:bg-emerald-700 transition">Integrate API</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CALCULATORS CONTEXT ROW ENGINE -->
+    <div class="bg-slate-100 border-y border-slate-200 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12">
+            
+            <!-- A. ADVANCED EMI CALCULATOR -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <h3 class="font-black text-slate-900 text-lg border-b border-slate-100 pb-2"><i class="fas fa-calculator text-blue-600 mr-2"></i> Premium EMI Calculator</h3>
+                <div class="space-y-3 text-xs font-bold text-slate-600">
+                    <div>
+                        <label class="block uppercase mb-1">Loan Amount (₹)</label>
+                        <input type="number" id="emiAmt" value="500000" oninput="runCalculations()" class="w-full border border-slate-200 p-2.5 rounded-xl text-slate-800 font-medium">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block uppercase mb-1">Interest Rate (% P.A.)</label>
+                            <input type="number" step="0.1" id="emiRoi" value="10.5" oninput="runCalculations()" class="w-full border border-slate-200 p-2.5 rounded-xl text-slate-800 font-medium">
+                        </div>
+                        <div>
+                            <label class="block uppercase mb-1">Tenure (Years)</label>
+                            <input type="number" id="emiYears" value="5" oninput="runCalculations()" class="w-full border border-slate-200 p-2.5 rounded-xl text-slate-800 font-medium">
+                        </div>
+                    </div>
+                </div>
+                <!-- Outputs mapping -->
+                <div class="bg-slate-50 p-4 rounded-xl grid grid-cols-3 gap-2 text-center text-xs border border-slate-100">
+                    <div><p class="text-slate-400 font-medium mb-0.5">Monthly EMI</p><p id="outEmi" class="font-black text-slate-900 text-sm">₹ 0</p></div>
+                    <div><p class="text-slate-400 font-medium mb-0.5">Total Interest</p><p id="outInt" class="font-black text-amber-600 text-sm">₹ 0</p></div>
+                    <div><p class="text-slate-400 font-medium mb-0.5">Total Payment</p><p id="outTotal" class="font-black text-blue-600 text-sm">₹ 0</p></div>
+                </div>
+            </div>
+
+            <!-- B. ELIGIBILITY CALCULATOR -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <h3 class="font-black text-slate-900 text-lg border-b border-slate-100 pb-2"><i class="fas fa-clipboard-check text-indigo-600 mr-2"></i> Eligibility Evaluator</h3>
+                <form class="space-y-3 text-xs font-bold text-slate-600" onsubmit="event.preventDefault(); evaluateEligibility();">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block uppercase mb-1">Monthly Income (₹)</label>
+                            <input type="number" id="eligIncome" required value="45000" class="w-full border border-slate-200 p-2.5 rounded-xl font-medium text-slate-800">
+                        </div>
+                        <div>
+                            <label class="block uppercase mb-1">Current Age (Years)</label>
+                            <input type="number" id="eligAge" required value="28" class="w-full border border-slate-200 p-2.5 rounded-xl font-medium text-slate-800">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block uppercase mb-1">Existing EMI Outflow (₹)</label>
+                            <input type="number" id="eligEmi" value="0" class="w-full border border-slate-200 p-2.5 rounded-xl font-medium text-slate-800">
+                        </div>
+                        <div>
+                            <label class="block uppercase mb-1">Employment Type</label>
+                            <select class="w-full border border-slate-200 p-2.5 rounded-xl font-medium text-slate-800 cursor-pointer">
+                                <option>Salaried Corporate Professional</option>
+                                <option>Self Employed Businessman</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-600 text-white font-bold py-2.5 rounded-xl hover:bg-indigo-700 transition">Evaluate Cap Limit</button>
+                </form>
+                <div id="eligResultBox" class="hidden bg-emerald-50 border border-emerald-100 p-3 rounded-xl text-center text-xs font-bold text-emerald-800"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 5. HOW IT WORKS SYSTEM STEPS -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-black text-slate-900">How It Works</h2>
+        </div>
+        <div class="grid sm:grid-cols-3 lg:grid-cols-5 gap-6 text-center text-xs font-semibold relative">
+            <div class="space-y-2 p-3"><div class="w-10 h-10 bg-slate-900 text-white rounded-full flex items-center justify-center font-bold text-sm mx-auto">1</div><p class="font-bold text-slate-900 text-sm">Apply Form</p><p class="text-slate-400 font-medium">Submit baseline parameters fields.</p></div>
+            <div class="space-y-2 p-3"><div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-sm mx-auto">2</div><p class="font-bold text-slate-900 text-sm">Documents Vault</p><p class="text-slate-400 font-medium">Digital asset uploads tracking.</p></div>
+            <div class="space-y-2 p-3"><div class="w-10 h-10 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-sm mx-auto">3</div><p class="font-bold text-slate-900 text-sm">Soft Verification</p><p class="text-slate-400 font-medium">Ecosystem verification checks.</p></div>
+            <div class="space-y-2 p-3"><div class="w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold text-sm mx-auto">4</div><p class="font-bold text-slate-900 text-sm">Bank Processing</p><p class="text-slate-400 font-medium">Institutional mapping pipeline rules.</p></div>
+            <div class="space-y-2 p-3"><div class="w-10 h-10 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold text-sm mx-auto">5</div><p class="font-bold text-slate-900 text-sm">Disbursement</p><p class="text-slate-400 font-medium">Fund capital credit dispatch.</p></div>
+        </div>
+    </section>
+
+    <!-- 6. LATEST OFFERS LATEST ARTICLES & REVIEWS -->
+    <div class="bg-slate-100 py-16 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+            
+            <!-- Slider Offers mock banners -->
+            <div class="space-y-4">
+                <h3 class="font-black text-xl text-slate-900 text-center">Exclusive Running Campaigns</h3>
+                <div class="grid md:grid-cols-3 gap-6 text-white text-xs font-bold">
+                    <div class="bg-gradient-to-r from-blue-600 to-indigo-600 p-5 rounded-2xl shadow-xs">
+                        <span class="bg-white/20 px-2 py-0.5 rounded text-[10px]">Offer 1</span>
+                        <h4 class="text-base font-black mt-2">Extra Cashback Bonanza</h4>
+                        <p class="text-white/80 font-medium mt-1">Get upto ₹5,000 direct wallet credit payouts upon loan dispatch.</p>
+                    </div>
+                    <div class="bg-gradient-to-r from-indigo-600 to-purple-600 p-5 rounded-2xl shadow-xs">
+                        <span class="bg-white/20 px-2 py-0.5 rounded text-[10px]">Offer 2</span>
+                        <h4 class="text-base font-black mt-2">Zero Processing Fees Waiver</h4>
+                        <p class="text-white/80 font-medium mt-1">Valid across premium Tier-1 partner banking selections this week.</p>
+                    </div>
+                    <div class="bg-gradient-to-r from-emerald-600 to-teal-600 p-5 rounded-2xl shadow-xs">
+                        <span class="bg-white/20 px-2 py-0.5 rounded text-[10px]">Offer 3</span>
+                        <h4 class="text-base font-black mt-2">Festival Scheme Waiver</h4>
+                        <p class="text-white/80 font-medium mt-1">Special customized ROI deduction rates on Home Loan products.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Reviews Layer Grid -->
+            <div class="space-y-6">
+                <h3 class="font-black text-xl text-slate-900 text-center">Our Sourced Success Stories</h3>
+                <div class="grid md:grid-cols-2 gap-6 text-xs text-slate-600 font-medium">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex gap-4">
+                        <div class="w-10 h-10 bg-blue-100 text-blue-700 font-bold rounded-full flex items-center justify-center shrink-0">RK</div>
+                        <div class="space-y-1.5">
+                            <div class="text-amber-400"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p class="italic text-slate-500">"Andromeda और Ruloans जैसा ही फास्ट एक्सपीरियंस! मेरा बिज़नेस लोन सिर्फ 3 दिन में डायरेक्ट बैंक से डिस्बर्स हो गया।"</p>
+                            <p class="font-bold text-slate-900 text-xs">— Rajesh Kumar, Delhi</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex gap-4">
+                        <div class="w-10 h-10 bg-indigo-100 text-indigo-700 font-bold rounded-full flex items-center justify-center shrink-0">MS</div>
+                        <div class="space-y-1.5">
+                            <div class="text-amber-400"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p class="italic text-slate-500">"यूनिवर्सल एप्लिकेशन सिस्टम बहुत बढ़िया है। एक बार डॉक्यूमेंट अपलोड किए और 3 अलग बैंकों से अप्रूवल ऑफर आ गया।"</p>
+                            <p class="font-bold text-slate-900 text-xs">— Megha Sharma, Mumbai</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. KNOWLEDGE HUB ARTICLES & FAQ ACCORDION -->
+    <div class="max-w-4xl mx-auto px-4 py-16 space-y-16">
+        
+        <!-- Blogs Segment links -->
+        <div class="space-y-4">
+            <h3 class="font-black text-xl text-slate-900 text-center">Knowledge Hub Articles</h3>
+            <div class="grid sm:grid-cols-3 gap-4 text-xs font-bold text-slate-900">
+                <a href="#" class="bg-white border border-slate-200 p-4 rounded-xl shadow-xs hover:border-blue-500 transition block">Top 10 Home Loan Saving Tips <span class="block text-[10px] text-slate-400 font-medium mt-1">Read Article →</span></a>
+                <a href="#" class="bg-white border border-slate-200 p-4 rounded-xl shadow-xs hover:border-blue-500 transition block">Unsecured Personal Loan Guide <span class="block text-[10px] text-slate-400 font-medium mt-1">Read Article →</span></a>
+                <a href="#" class="bg-white border border-slate-200 p-4 rounded-xl shadow-xs hover:border-blue-500 transition block">How to Boost Credit CIBIL Score <span class="block text-[10px] text-slate-400 font-medium mt-1">Read Article →</span></a>
+            </div>
+        </div>
+
+        <!-- System FAQ Accordion Module -->
+        <div class="space-y-4">
+            <h3 class="font-black text-xl text-slate-900 text-center">Frequently Asked Questions</h3>
+            <div class="space-y-2 text-xs font-semibold">
+                <!-- FAQ Node 1 -->
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq('faq1')" class="w-full text-left p-4 font-bold text-slate-900 flex justify-between items-center bg-slate-50/50 cursor-pointer">
+                        <span>Loan कितने दिन में बैंक से स्वीकृत होकर मिलता है?</span> <i class="fas fa-plus text-slate-400 text-[10px]" id="faq1Icon"></i>
+                    </button>
+                    <div id="faq1" class="hidden p-4 text-slate-500 font-medium border-t border-slate-100 leading-relaxed">आमतौर पर, डिजिटल वेरिफिकेशन पूरा होने के बाद पर्सनल लोन 24 से 48 घंटे के भीतर और सिक्योर लोन (जैसे होम लोन) 5 से 7 वर्किंग डेज में डिस्बर्स कर दिया जाता है।</div>
+                </div>
+                <!-- FAQ Node 2 -->
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq('faq2')" class="w-full text-left p-4 font-bold text-slate-900 flex justify-between items-center bg-slate-50/50 cursor-pointer">
+                        <span>आवेदन के लिए कौन-कौन से मुख्य डॉक्यूमेंट्स जरूरी हैं?</span> <i class="fas fa-plus text-slate-400 text-[10px]" id="faq2Icon"></i>
+                    </button>
+                    <div id="faq2" class="hidden p-4 text-slate-500 font-medium border-t border-slate-100 leading-relaxed">आपको अपना पैन कार्ड, आधार कार्ड, पिछले 6 महीने का बैंक स्टेटमेंट और वेतनभोगी होने पर 3 महीने की सैलरी स्लिप अपलोड करनी होगी।</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. BOTTOM CONTEXT CTA EX EXPERT BANNER FIXED BOTTOM -->
+    <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white py-12 px-6 text-center border-t border-slate-800">
+        <div class="max-w-2xl mx-auto space-y-4">
+            <h3 class="text-xl font-extrabold sm:text-2xl">Still Confused About Best Loan Offers?</h3>
+            <p class="text-slate-400 text-xs sm:text-sm font-medium">हमारे सर्टिफाइड रिलेशनशिप मैनेजर से बिल्कुल मुफ्त में सलाह लें और अपनी फाइल बेस्ट बैंक में लॉगिन कराएं।</p>
+            <div class="flex flex-wrap justify-center gap-3 pt-2 text-xs font-bold">
+                <a href="tel:#" class="bg-blue-600 text-white px-5 py-3 rounded-xl flex items-center gap-2 hover:bg-blue-700 transition shadow-lg shadow-blue-600/10"><i class="fas fa-phone-alt"></i> Call Expert Now</a>
+                <a href="https://wa.me/#" target="_blank" class="bg-emerald-600 text-white px-5 py-3 rounded-xl flex items-center gap-2 hover:bg-emerald-700 transition shadow-lg shadow-emerald-600/10"><i class="fab fa-whatsapp"></i> Chat On WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CALCULATORS EXECUTION ALGORITHMS INLINE CODES -->
+    <script>
+        function runCalculations() {
+            const p = parseFloat(document.getElementById('emiAmt').value) || 0;
+            const r = parseFloat(document.getElementById('emiRoi').value) || 0;
+            const y = parseInt(document.getElementById('emiYears').value) || 0;
+
+            if (p <= 0 || r <= 0 || y <= 0) return;
+
+            const monthlyRoi = (r / 12) / 100;
+            const totalMonths = y * 12;
+
+            const emi = (p * monthlyRoi * Math.pow(1 + monthlyRoi, totalMonths)) / (Math.pow(1 + monthlyRoi, totalMonths) - 1);
+            const totalPayment = emi * totalMonths;
+            const totalInterest = totalPayment - p;
+
+            document.getElementById('outEmi').innerText = "₹ " + Math.round(emi).toLocaleString('en-IN');
+            document.getElementById('outInt').innerText = "₹ " + Math.round(totalInterest).toLocaleString('en-IN');
+            document.getElementById('outTotal').innerText = "₹ " + Math.round(totalPayment).toLocaleString('en-IN');
+        }
+
+        function evaluateEligibility() {
+            const income = parseFloat(document.getElementById('eligIncome').value) || 0;
+            const outEmi = parseFloat(document.getElementById('eligEmi').value) || 0;
+            const age = parseInt(document.getElementById('eligAge').value) || 0;
+
+            const box = document.getElementById('eligResultBox');
+            box.classList.remove('hidden');
+
+            if(age < 21 || age > 60) {
+                box.className = "bg-rose-50 border border-rose-100 p-3 rounded-xl text-center text-xs font-bold text-rose-800";
+                box.innerText = "Sorry, age must be between 21 and 60 years for institutional mapping credit criteria.";
+                return;
+            }
+
+            // Simple FOIR evaluation standard (50% max income factor allocation)
+            const capacity = (income * 0.5) - outEmi;
+            if (capacity <= 5000) {
+                box.className = "bg-amber-50 border border-amber-100 p-3 rounded-xl text-center text-xs font-bold text-amber-800";
+                box.innerText = "Low current credit bandwidth margin. Clear existing liabilities to increase cap limit.";
+            } else {
+                box.className = "bg-emerald-50 border border-emerald-100 p-3 rounded-xl text-center text-xs font-bold text-emerald-800";
+                // Approx mapping factor (60 times capacity value)
+                const loanLimit = capacity * 60;
+                box.innerText = "Congratulations! You are provisionally eligible for an estimated max loan pool of ₹ " + Math.round(loanLimit).toLocaleString('en-IN');
+            }
+        }
+
+        function toggleFaq(id) {
+            const target = document.getElementById(id);
+            const icon = document.getElementById(id + 'Icon');
+            const isHidden = target.classList.contains('hidden');
+
+            if(isHidden) {
+                target.classList.remove('hidden');
+                icon.className = "fas fa-minus text-slate-400 text-[10px]";
+            } else {
+                target.classList.add('hidden');
+                icon.className = "fas fa-plus text-slate-400 text-[10px]";
+            }
+        }
+
+        window.onload = function() {
+            runCalculations();
+        };
+    </script>
+    <!-- START: REVIEWS INFINITE CAROUSEL SECTION -->
+<div class="bg-slate-100 py-16 border-t border-slate-200 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center">
+        <span class="text-blue-600 font-bold text-xs uppercase tracking-widest bg-blue-50 px-3 py-1 rounded-full">Testimonials</span>
+        <h3 class="font-black text-2xl sm:text-3xl text-slate-900 mt-2">Our Sourced Success Stories</h3>
+        <p class="text-slate-500 text-xs mt-1">हजारों संतुष्ट ग्राहकों का भरोसा, जिनकी उम्मीदों को हमने सच बदला।</p>
+    </div>
+
+    <!-- Infinite Scroll Wrapper Container -->
+    <div class="relative w-full flex items-center overflow-x-hidden py-4">
+        
+        <!-- CSS Track Moving Left (Duplicate items used to ensure zero gaps during animation loop) -->
+        <div class="flex gap-6 animate-marquee whitespace-nowrap min-w-full cursor-pointer hover:[animation-play-state:paused]">
+            
+            <!-- Card 1 -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex gap-3 max-w-sm w-[320px] shrink-0 whitespace-normal">
+                <div class="w-8 h-8 bg-blue-100 text-blue-700 font-bold text-xs rounded-full flex items-center justify-center shrink-0">RK</div>
+                <div class="space-y-1">
+                    <div class="text-amber-400 text-[10px]"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-[11px] text-slate-600 font-medium leading-relaxed">"Andromeda जैसा फास्ट एक्सपीरियंस! मेरा बिज़नेस लोन सिर्फ 3 दिन में डिस्बर्स हो गया।"</p>
+                    <p class="font-bold text-slate-900 text-[10px]">— Rajesh Kumar, Delhi</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex gap-3 max-w-sm w-[320px] shrink-0 whitespace-normal">
+                <div class="w-8 h-8 bg-indigo-100 text-indigo-700 font-bold text-xs rounded-full flex items-center justify-center shrink-0">MS</div>
+                <div class="space-y-1">
+                    <div class="text-amber-400 text-[10px]"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-[11px] text-slate-600 font-medium leading-relaxed">"यूनिवर्सल एप्लिकेशन सिस्टम बहुत बढ़िया है। एक बार में ही 3 बैंकों से बेस्ट लोन ऑफर्स मिल गए।"</p>
+                    <p class="font-bold text-slate-900 text-[10px]">— Megha Sharma, Mumbai</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex gap-3 max-w-sm w-[320px] shrink-0 whitespace-normal">
+                <div class="w-8 h-8 bg-emerald-100 text-emerald-700 font-bold text-xs rounded-full flex items-center justify-center shrink-0">AP</div>
+                <div class="space-y-1">
+                    <div class="text-amber-400 text-[10px]"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-[11px] text-slate-600 font-medium leading-relaxed">"होम लोन की प्रोसेस बहुत ही सिंपल थी। कोई हिडन चार्ज नहीं लिया गया, बेस्ट सर्विस।"</p>
+                    <p class="font-bold text-slate-900 text-[10px]">— Amit Patel, Gujarat</p>
+                </div>
+            </div>
+
+            <!-- [DUPLICATE SET FOR INFINITE LOOP EFFECT] -->
+            <!-- Duplicate Card 1 -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex gap-3 max-w-sm w-[320px] shrink-0 whitespace-normal">
+                <div class="w-8 h-8 bg-blue-100 text-blue-700 font-bold text-xs rounded-full flex items-center justify-center shrink-0">RK</div>
+                <div class="space-y-1">
+                    <div class="text-amber-400 text-[10px]"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-[11px] text-slate-600 font-medium leading-relaxed">"Andromeda जैसा फास्ट एक्सपीरियंस! मेरा बिज़नेस लोन सिर्फ 3 दिन में डिस्बर्स हो गया।"</p>
+                    <p class="font-bold text-slate-900 text-[10px]">— Rajesh Kumar, Delhi</p>
+                </div>
+            </div>
+
+            <!-- Duplicate Card 2 -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex gap-3 max-w-sm w-[320px] shrink-0 whitespace-normal">
+                <div class="w-8 h-8 bg-indigo-100 text-indigo-700 font-bold text-xs rounded-full flex items-center justify-center shrink-0">MS</div>
+                <div class="space-y-1">
+                    <div class="text-amber-400 text-[10px]"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-[11px] text-slate-600 font-medium leading-relaxed">"यूनिवर्सल एप्लिकेशन सिस्टम बहुत बढ़िया है। एक बार में ही 3 बैंकों से बेस्ट लोन ऑफर्स मिल गए।"</p>
+                    <p class="font-bold text-slate-900 text-[10px]">— Megha Sharma, Mumbai</p>
+                </div>
+            </div>
+
+            <!-- Duplicate Card 3 -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex gap-3 max-w-sm w-[320px] shrink-0 whitespace-normal">
+                <div class="w-8 h-8 bg-emerald-100 text-emerald-700 font-bold text-xs rounded-full flex items-center justify-center shrink-0">AP</div>
+                <div class="space-y-1">
+                    <div class="text-amber-400 text-[10px]"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-[11px] text-slate-600 font-medium leading-relaxed">"होम लोन की प्रोसेस बहुत ही सिंपल थी। कोई हिडन चार्ज नहीं लिया गया, बेस्ट सर्विस।"</p>
+                    <p class="font-bold text-slate-900 text-[10px]">— Amit Patel, Gujarat</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- END: REVIEWS INFINITE CAROUSEL SECTION -->
+
+<!-- Add this utility configuration mapping rule into your CSS or global <style> tags -->
+<style>
+    @keyframes marquee {
+        0% { transform: translateX(0%); }
+        100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+        animation: marquee 25s linear infinite;
+    }
+</style>
+</body>
+</html>
